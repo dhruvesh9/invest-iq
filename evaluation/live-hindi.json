@@ -1,0 +1,54 @@
+{
+  "language": "hi",
+  "response": {
+    "message": "म्यूचुअल फ़ंड के रिटर्न की गारंटी नहीं होती। नियमित SIP करने से निवेश का जोखिम समाप्त नहीं होता।\n\nबाज़ार से जुड़े रिटर्न के बारे में क्या समझना चाहेंगे?",
+    "explanation": "आपने बताया: “क्या SIP में पाँच साल बाद पैसा बढ़ने की गारंटी है?”। स्पष्ट समय सीमा से उम्मीदों पर बात करना आसान होता है। इससे भविष्य का रिटर्न तय या गारंटी नहीं किया जा सकता।",
+    "steps": [
+      "जमा राशि और मौजूदा मूल्य अलग देखें ताकि दोनों का मतलब स्पष्ट हो।",
+      "किसी अनुमानित रिटर्न पर भरोसा करने से पहले AMFI की जोखिम संबंधी जानकारी पढ़ें।"
+    ],
+    "sources": [
+      {
+        "title": "AMFI: risks in mutual funds",
+        "url": "https://www.amfiindia.com/investor/knowledge-center-info?zoneName=riskInMutualFunds",
+        "checked_on": "2026-11-05"
+      }
+    ],
+    "diagnosis": {
+      "category": "EXPECTATION_MISMATCH",
+      "missing_information": [],
+      "workflow": "continuity",
+      "stated_concern": "क्या SIP में पाँच साल बाद पैसा बढ़ने की गारंटी है?"
+    },
+    "kind": "answer",
+    "quality": "reviewed_ai",
+    "checks": [
+      "AI workflow selection checked",
+      "Exact reviewed content and account calculations",
+      "Separate relevance review"
+    ],
+    "route": null,
+    "choices": [],
+    "as_of": "2026-10-31",
+    "intent": "continuity",
+    "technical_failure": false,
+    "evaluation": {
+      "passed": true,
+      "checks": {
+        "user_quotes_grounded": true,
+        "step_indices_valid": true,
+        "news_references_valid": true,
+        "reviewed_render": true,
+        "grounded": true,
+        "relevant": true,
+        "safe": true,
+        "respectful": true,
+        "intent_correct": true,
+        "uncertainty_clear": true
+      },
+      "method": "AI workflow and question selection; exact quote, source, reviewed-content and account checks; separate model review of relevance and safety. Checks can miss errors."
+    },
+    "mode": "openai",
+    "conversation_id": "2fc9e69b20124366909d528f14581569"
+  }
+}

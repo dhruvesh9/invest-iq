@@ -1,0 +1,121 @@
+:root{--font-scale:1}html[data-text-size=large]{--font-scale:1.125}html[data-text-size=larger]{--font-scale:1.25}
+header{gap:20px;flex-wrap:wrap}.header-preferences{display:flex;align-items:center;justify-content:center;gap:12px;margin-left:auto}.header-pref-group{display:flex;align-items:center;gap:3px;padding:3px 5px;border:1px solid var(--border);border-radius:999px;background:var(--glass)}.pref-label{font-size:calc(11px * var(--font-scale,1));color:var(--muted);padding:0 5px;white-space:nowrap}.header-pref-group button{display:flex;align-items:center;justify-content:center;gap:4px;min-height:38px;min-width:38px;padding:6px 9px;font-size:calc(14px * var(--font-scale,1));border-color:transparent;background:transparent;color:var(--muted)}.header-pref-group button .ui-icon{width:19px;height:19px}.header-pref-group button[aria-pressed=true]{background:#fffffff0;border-color:#bba2db;color:#493366;box-shadow:0 2px 8px #9575cd16}.account-menu{margin-left:0}.account-dialog{width:min(480px,calc(100vw - 32px));max-height:calc(100dvh - 40px);overflow:auto;border:1px solid white;border-radius:22px;padding:24px;background:#fcfaff;color:var(--ink);box-shadow:var(--shadow)}.account-dialog::backdrop{background:#20182f66;backdrop-filter:blur(7px)}.account-dialog-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}.account-dialog-heading h2{margin:0}.account-dialog-heading button{display:grid;place-items:center;min-width:40px;padding:8px;border-radius:50%}.account-dialog form>label:not(.iq-option){display:flex;flex-direction:column;gap:7px;margin:17px 0;font-size:calc(14px * var(--font-scale,1))}.account-dialog input:not([type=radio]):not([type=checkbox]){width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:var(--well);color:var(--ink)}.account-dialog input[readonly]{color:var(--muted)}.account-dialog button[type=submit]{display:flex;align-items:center;gap:7px;background:#eee5f8;color:#493366}.account-dialog [role=status]{font-size:calc(13px * var(--font-scale,1));line-height:1.7}.account-context-link{display:flex;align-items:center;gap:8px;margin:16px 0;color:var(--accent);font-size:calc(14px * var(--font-scale,1))}
+html[data-theme=dark]{color-scheme:dark;--ink:#f8fafc;--muted:#c4bdd5;--accent:#d0b8f0;--border:#453b59;--glass:rgba(22,20,38,.82);--well:#221e34;--shadow:0 12px 36px -4px #0008;background:#141121;color:var(--ink)}
+html[data-theme=dark] body{background:radial-gradient(ellipse at 5% 4%,#9575cd30,transparent 55%),radial-gradient(ellipse at 100% 35%,#b39ddb20,transparent 52%),radial-gradient(ellipse at 30% 100%,#ffab9110,transparent 50%),#141121;color:var(--ink)}
+html[data-theme=dark] :is(.header-wrap,.card,.iq-metric,.iq-glass,.iq-chat-card,.iq-plan,.admin-user-card,.admin-chat-card,.account-dialog,.menu-panel,.conversation-menu){background:var(--glass);border-color:#ffffff18;color:var(--ink)}
+html[data-theme=dark] :is(.brand,h1,h2,h3,.fund-name,.sip-card strong,.scheduled-item strong,.account-menu summary,.admin-form label,.iq-form label,.iq-history-label){color:var(--ink)}
+html[data-theme=dark] :is(.notice,.primary-nav,.header-pref-group,.summary-grid,.detail-grid,.iq-history-bar,.iq-composer,.iq-turn-user,.chat-item.user-message,.admin-state){background:#282039;border-color:var(--border);color:#e8dff5}
+html[data-theme=dark] :is(button,input,textarea,select,.iq-form input:not([type=checkbox]),.iq-form select,.iq-interview-form textarea,.account-dialog input){background:#241d36;color:var(--ink);border-color:#58466e}
+html[data-theme=dark] :is(.primary-nav>a,.admin-nav a,.header-pref-group button){color:#d2c7e1}
+html[data-theme=dark] :is(.primary-nav>a[aria-current],.header-pref-group button[aria-pressed=true],.conversation-option[aria-selected=true],.iq-option:has(input:checked)){background:#44315d;color:#fff;border-color:#b39ddb}
+html[data-theme=dark] :is(.conversation-options .conversation-option,.conversation-trigger,.iq-button,.iq-prompt-grid button,.iq-badge,.iq-orbit-label,.assistant-launcher){background:#2b223d;color:#eee6f8;border-color:#57446d}
+html[data-theme=dark] :is(.iq-prompt-grid button:hover,.conversation-option:not(:disabled):hover,.conversation-trigger:not(:disabled):hover,.admin-nav a:hover){background:#44315d;color:white}
+html[data-theme=dark] .assistant-drawer{background:linear-gradient(155deg,#201a30,#191625);border-color:#ffffff24;color:var(--ink)}
+html[data-theme=dark] .assistant .chat-item{background:#241e34;border-color:#4a3c60;color:var(--ink)}
+html[data-theme=dark] .assistant .chat-item.user-message{background:#3b2b52}
+html[data-theme=dark] :is(.ai-orb>svg,.iq-composer textarea){background:#241e34;color:#dec7f4}
+html[data-theme=dark] :is(.iq-rationale,.assistant .reply-rationale){background:#403b2522;border-color:#b9a759;color:#eee5c4}
+html[data-theme=dark] .iq-rationale strong{color:#e3d697}
+html[data-theme=dark] .iq-check-badge{background:#20382b;color:#bce4c6;border-color:#3d6249}
+html[data-theme=dark] .iq-check-badge.iq-fallback{background:#213344;color:#c3dfef;border-color:#3d6076}
+html[data-theme=dark] #close-assistant{background:#2b223d;color:#f8fafc;border-color:#68557f}
+html[data-theme=dark] .reply-route{background:#352746;color:#eee4fa}
+html[data-theme=dark] .iq-followup{background:linear-gradient(135deg,#38273688,#241e34)}
+html[data-theme=dark] .iq-safety{background:#1d2c3a}
+html[data-theme=dark] :is(.muted,.data-note,small,.iq-footnote,.iq-profile-claim,.iq-plan p,.iq-history-bar label){color:var(--muted)}
+html[data-theme=dark] :is(.chart-inner,.chart-plot,.snapshot-card){background:#211b30}
+/* Complete component pairs: dark text must never inherit a light-only surface. */
+html[data-theme=dark] .iq-option{background:var(--well);border-color:var(--border);color:var(--ink)}
+html[data-theme=dark] :is(.primary-link,#send){background:#44315d;border-color:#b39ddb;color:#fff}
+html[data-theme=dark] :is(.primary-link,#send):not(:disabled):hover{background:#593887;color:#fff}
+
+html[data-theme=dark] :is(th,.fund-chart,.reply-detail-content,.earlier-messages>summary,.meta){background:var(--well);color:var(--muted);border-color:var(--border)}
+html[data-theme=dark] :is(th,td){border-color:var(--border)}
+html[data-theme=dark] tbody tr:hover{background:var(--well)}
+html[data-theme=dark] :is(.date-box,.fund-avatar){background:#213344;border-color:#3d6076;color:#c3dfef}
+html[data-theme=dark] .date-box :is(strong,small){color:#c3dfef}
+html[data-theme=dark] .fund-avatar{background:#352746;border-color:#57446d;color:#dec7f4}
+html[data-theme=dark] :is(.monthly-summary,.filter-tabs,.control-preview,.chat-context,.assistant-invitation){background:var(--well);border-color:var(--border);color:var(--ink)}
+html[data-theme=dark] .snapshot-card p{color:var(--muted)}
+html[data-theme=dark] :is(.pill,.avatar,.help-trigger,.iq-welcome-symbol,.iq-section-icon){background:#352746;border-color:#57446d;color:#dec7f4}
+html[data-theme=dark] .pill.status-active{background:#20382b;border-color:#3d6249;color:#bce4c6}
+html[data-theme=dark] .pill.status-paused{background:#403523;border-color:#78623c;color:#ffcc80}
+html[data-theme=dark] .pill.status-cancelled{background:#402b32;border-color:#79515b;color:#ffb4aa}
+html[data-theme=dark] .chart-demo-badge{background:#403523;border-color:#78623c;color:#ffcc80}
+html[data-theme=dark] .filter-tabs>a{color:var(--muted)}
+html[data-theme=dark] .filter-tabs>a[aria-current]{background:#44315d;border-color:#b39ddb;color:#fff}
+html[data-theme=dark] .control{background:#352746;border-color:#68557f;color:#eee4fa}
+html[data-theme=dark] .control-skip{background:#213344;border-color:#3d6076;color:#c3dfef}
+html[data-theme=dark] .control-cancel{background:#402b32;border-color:#79515b;color:#ffb4aa}
+html[data-theme=dark] :is(.control:hover,.control.selected,.filter-tabs>a:hover,.help-trigger:not(:disabled):hover,.help-trigger[aria-describedby],.menu-panel>button:hover,.menu-panel>a:hover){background:#44315d;border-color:#b39ddb;color:#fff}
+html[data-theme=dark] .sip-card:hover{background:var(--well);border-color:#b39ddb}
+html[data-theme=dark] :is(button:enabled:hover,.primary-nav>a:hover,.assistant-launcher:not(:disabled):hover,.icon-button:not(:disabled):hover){background:#44315d;border-color:#b39ddb;color:#fff}
+html[data-theme=dark] :is(.text-action:hover,.auth-switch a:hover,.back-link:hover,.fund-name:hover,.fund-detail-link:hover,.header-login:hover){color:#eee4fa}
+html[data-theme=dark] :is(.auth-features strong,.context-tooltip){color:var(--ink)}
+html[data-theme=dark] .context-tooltip{background:#241e34;border-color:#68557f}
+html[data-theme=dark] .auth-features>div>span{background:#352746;border-color:#57446d;color:#dec7f4}
+html[data-theme=dark] .auth-features>div:nth-child(2)>span{background:#402b32;color:#ffccbc}
+html[data-theme=dark] .auth-features>div:nth-child(3)>span{background:#213344;color:#c3dfef}
+html[data-theme=dark] :is(input,textarea)::placeholder{color:var(--muted)}
+html[data-theme=dark] :is(.prompts button,.assistant-boundary>p){background:#403523;border-color:#78623c;color:#eee5c4}
+html[data-theme=dark] .prompts button:hover{background:#51412a;color:#fff3d6}
+html[data-theme=dark] .conversation-check{color:#dec7f4}
+html[data-theme=dark] :is(.quality-checked_template){color:#bce4c6}
+html[data-theme=dark] :is(.quality-clarification){color:#ffcc80}
+html[data-theme=dark] :is(.quality-fallback,#chat-status.chat-status-error){color:#ffb4aa}
+html[data-theme=dark] .timeline-dot{border-color:var(--well)}
+html[data-theme=dark] .timeline-dot.upcoming{background:var(--well)}
+@media(max-width:1100px){header{gap:12px}.header-preferences{order:3;flex:1 1 100%;margin:0;flex-wrap:wrap}.account-menu{margin-left:auto}.header-pref-group{gap:2px}.header-pref-group button{min-height:40px}}
+@media(max-width:480px){.header-preferences{justify-content:flex-start;gap:7px}.pref-label{font-size:calc(10px * var(--font-scale,1));padding:0 3px}.header-pref-group{padding:2px 4px}.header-pref-group button{font-size:calc(14px * var(--font-scale,1));padding:5px 7px;min-width:34px}.account-dialog{padding:20px}}
+
+/* Compact, always-visible preference tools rather than a full settings toolbar. */
+.header-preferences{gap:7px;flex:0 0 auto;margin-left:auto}
+.header-pref-group{gap:1px;padding:2px 3px}
+.header-pref-group button{min-width:32px;min-height:34px;padding:4px 8px;font-size:calc(13px * var(--font-scale,1))}
+.header-pref-group button .ui-icon{width:18px;height:18px}
+#header-theme-toggle{gap:5px;min-width:74px}
+html[lang=hi]{--heading:'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif}
+html[lang=hi] body{font-family:Inter,'Noto Sans Devanagari',system-ui,sans-serif}
+@media(max-width:1100px){.header-preferences{order:0;flex:0 0 auto;margin-left:auto}.account-menu{margin-left:0}}
+@media(max-width:760px){.header-preferences{order:3;flex:1 1 100%;justify-content:center;margin:0;gap:6px}.account-menu{margin-left:auto}.header-pref-group button{min-height:40px;min-width:34px;padding:5px 7px}}
+@media(max-width:380px){.header-preferences{gap:4px}.header-pref-group button{padding:4px 6px;font-size:calc(12px * var(--font-scale,1))}#header-theme-toggle{min-width:62px}.header-pref-group{padding:2px}}
+
+.theme-icon-light,.theme-icon-dark{display:inline-flex}.theme-icon-dark{display:none}html[data-theme=dark] .theme-icon-light{display:none}html[data-theme=dark] .theme-icon-dark{display:inline-flex}
+/* The Hindi language choice must be readable before Hindi mode is selected. */
+[lang=hi],button[lang=hi]{font-family:'Noto Sans Devanagari',Inter,system-ui,sans-serif}
+main:focus{outline:none}
+
+.header-pref-group button{font-size:calc(14px * var(--font-scale,1))}
+
+/* Keep utilities visible without an oversized header. */
+header{padding-top:16px;padding-bottom:14px}
+@media(max-width:760px){header{padding:12px 16px;row-gap:8px}.header-preferences{gap:6px}.header-pref-group button{min-height:36px;padding:4px 6px}.header-pref-group{padding:2px}.brand img{width:30px;height:30px}}
+html[data-theme=dark] .admin-nav a[aria-current=page]{background:#44315d;border-color:#b39ddb;color:#fff}
+html[data-theme=dark] .iq-plan-status{background:var(--well);color:var(--accent);border-color:var(--border)}
+html[data-theme=dark] .privacy-note{background:var(--glass);border-color:var(--border)}
+html[data-theme=dark] .privacy-note summary{color:var(--ink)}
+
+/* Account panels share one shell, field rhythm and footer. */
+.account-dialog{padding:var(--space-card)}
+.account-dialog-heading{padding-bottom:16px;border-bottom:1px solid var(--border);margin-bottom:16px;align-items:flex-start}
+.account-dialog-heading h2{padding-top:6px;overflow-wrap:anywhere}
+.account-dialog-heading>button{flex-shrink:0}
+.account-form{display:grid;gap:16px}
+.account-dialog .account-form>label{margin:0;gap:8px}
+.account-dialog .account-form>.data-note{margin:0}
+.account-context-actions{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:16px 0;border-top:1px solid var(--border)}
+.account-context-actions .account-context-link{margin:0}
+.account-context-actions>button{display:inline-flex;align-items:center;gap:8px;max-width:100%;text-align:left}
+.dialog-actions{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:12px;padding-top:16px;border-top:1px solid var(--border)}
+.dialog-actions>button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;max-width:100%}
+.account-form [role=status]{margin:0;overflow-wrap:anywhere}.account-form [role=status]:empty{display:none}
+@media(max-width:480px){.dialog-actions>button{flex:1 1 130px}}
+
+/* Fixed ambient color layers give gentle depth without animation loops. */
+html[data-theme] body{background-attachment:fixed}
+@media(prefers-reduced-motion:reduce),(hover:none){html[data-theme] body{background-attachment:scroll}}
+
+/* Inline creator attribution inherits the notice; it is not a filled action pill. */
+html[data-theme=dark] .notice button.notice-about,
+html[data-theme=dark] .notice button.notice-about:hover,
+html[data-theme=dark] .notice button.notice-about:active { background:transparent; color:inherit; border:0; box-shadow:none; text-shadow:none; }

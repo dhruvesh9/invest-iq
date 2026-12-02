@@ -1,0 +1,19 @@
+{% from 'tooltips.html' import help %}
+<section class="card chart-panel">
+  <div class="section-heading"><div><p class="eyebrow">Fund overview</p><h2>Contributions over time</h2></div></div>
+  {% if contribution_points %}<figure class="fund-chart" data-contribution-points="{{contribution_points|tojson|forceescape}}">
+    <div class="chart-legend"><span class="chart-legend-dot" aria-hidden="true"></span>Successful contributions</div>
+    <svg class="fund-chart-svg" viewBox="0 0 640 260" aria-hidden="true" focusable="false">
+      <defs><linearGradient id="contribution-chart-fill-{{holding.fund_code}}" x1="0" y1="0" x2="0" y2="1"><stop class="chart-fill-top" offset="0%"/><stop class="chart-fill-bottom" offset="100%"/></linearGradient></defs>
+      <g class="chart-grid"><path d="M20 45H620M20 100H620M20 155H620M20 210H620"/></g>
+      <path data-chart-area="" class="chart-area" fill="url(#contribution-chart-fill-{{holding.fund_code}})" d="M20 185Q95 140 170 160T320 115T470 120T620 65L620 235H20Z"/>
+      <path data-chart-line="" class="chart-line" d="M20 185Q95 140 170 160T320 115T470 120T620 65"/>
+      <line data-chart-guide="" class="chart-guide" x1="620" x2="620" y1="65" y2="235"/>
+      <circle data-chart-halo="" class="chart-point-halo" cx="620" cy="65" r="13"/>
+      <circle data-chart-point="" class="chart-point" cx="620" cy="65" r="5"/>
+    </svg>
+    <div class="chart-axis"><span>{{contribution_points[0].date|indate}}</span><span>{{contribution_points[-1].date|indate}}</span></div>
+    <figcaption class="data-note">Cumulative successful contributions. Not a chart of investment returns.</figcaption>
+  </figure>{% else %}<p class="muted">Contribution history unavailable.</p>{% endif %}
+  <a class="text-action" href="{{holding.source_url}}" target="_blank" rel="noopener noreferrer">Source for NAV snapshot ↗</a>
+</section>

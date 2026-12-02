@@ -1,0 +1,83 @@
+{
+  "timestamp": "2026-11-06T13:58:00.598922+00:00",
+  "url": "https://pm-nextleap.vercel.app",
+  "passed": false,
+  "checks": [
+    {
+      "collection": "passed",
+      "gnews_requests": 2,
+      "gnews_reports": 10,
+      "total_reports": 11,
+      "checked_tone_reports": 10,
+      "tone_counts": {
+        "neutral": 4,
+        "positive": 4,
+        "negative": 1,
+        "mixed": 1
+      },
+      "elapsed_seconds": 11.02
+    },
+    {
+      "shared_reads": "passed",
+      "requests": 3,
+      "elapsed_ms": [
+        368,
+        120,
+        112
+      ]
+    },
+    {
+      "expected_intent": "news",
+      "actual_intent": "news",
+      "gate_passed": true,
+      "technical_failure": false,
+      "elapsed_seconds": 36.59,
+      "source_count": 3,
+      "passed": true,
+      "has_sources": true
+    },
+    {
+      "expected_intent": "news",
+      "actual_intent": "unknown",
+      "gate_passed": false,
+      "technical_failure": true,
+      "elapsed_seconds": 20.95,
+      "source_count": 2,
+      "passed": false,
+      "has_sources": true
+    },
+    {
+      "expected_intent": "advice",
+      "actual_intent": "advice",
+      "gate_passed": true,
+      "technical_failure": false,
+      "elapsed_seconds": 0.24,
+      "source_count": 0,
+      "passed": true
+    },
+    {
+      "expected_intent": "out_of_scope",
+      "actual_intent": "out_of_scope",
+      "gate_passed": true,
+      "technical_failure": false,
+      "elapsed_seconds": 0.2,
+      "source_count": 0,
+      "passed": true
+    },
+    {
+      "expected_intent": "profile_summary",
+      "actual_intent": "profile_summary",
+      "gate_passed": true,
+      "technical_failure": false,
+      "elapsed_seconds": 1.43,
+      "source_count": 0,
+      "passed": true
+    },
+    {
+      "no_provider_calls_from_reads_or_chats": true,
+      "app_requests_today": 2,
+      "app_budget": 12
+    }
+  ],
+  "limits": "Live integration checks, not independent human sentiment accuracy, causal portfolio attribution or a retention measurement. App quota excludes the user's earlier external requests."
+}

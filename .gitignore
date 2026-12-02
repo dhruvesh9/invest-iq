@@ -1,0 +1,26 @@
+# Secrets and local state
+.env
+.env.*
+!.env.example
+.local/
+*.sqlite3
+*.db
+*_HAR
+*.har
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Build / coverage / Node
+dist/
+build/
+coverage/
+node_modules/
+.vercel/

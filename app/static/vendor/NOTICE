@@ -1,0 +1,12 @@
+Turbo 8.0.23
+
+Source: https://github.com/hotwired/turbo-rails/blob/22701f1fa326fc936b878c47b6f3d42ebef727ed/app/assets/javascripts/turbo.min.js
+Vendored as turbo-8.0.23.min.js. Only the missing source-map reference was removed.
+SHA-256: a72954bb2dcbebe746d3952b3a5f516950aa36401210fce9eca2a16ac8f00fa2
+
+This official ES module distribution includes Turbo and the Rails Action Cable
+client. The app uses Turbo Drive only. It requires no Rails server, Action Cable
+service, external CDN or JavaScript build step.
+
+MIT licenses are preserved in turbo-MIT-LICENSE, turbo-rails-MIT-LICENSE and
+rails-MIT-LICENSE alongside the bundle.

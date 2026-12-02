@@ -1,0 +1,9 @@
+<span class="iq-plan-status">Saved context · used in future conversations</span>
+{% if saved_profile.generated_profile and saved_profile.generated_profile.summary %}
+{% for key,title in [('stable_preferences','How you like to learn'),('goals','Your goals'),('current_situation','Current situation')] %}
+{% set claims=saved_profile.generated_profile.summary[key] %}{% if claims %}<h3 {% if key=='goals' %}id="iq-saved-goals"{% endif %}>{{title}}</h3>{% for claim in claims %}<p class="iq-profile-claim">{{claim.text}}</p>{% endfor %}{% endif %}
+{% endfor %}<p class="iq-footnote">AI summary based on your answers. Please correct anything that does not fit.</p>
+{% else %}<p class="iq-footnote">Your answers are saved. AI summary: unavailable; your explicit answers remain usable.</p>{% endif %}
+<details><summary>Review your saved answers</summary>{% for key,value in saved_profile.get('answers',{}).items() %}<p class="iq-profile-claim" data-context-field="{{key}}">{{key|replace('_',' ')}}: {% if value is sequence and value is not string %}{{value|join(', ')}}{% else %}{{value or 'Skipped'}}{% endif %}</p>{% endfor %}</details>
+<button type="button" class="iq-button">{{icon('edit')}}Update my situation</button><button type="button" class="iq-button">{{icon('brief')}}Review all context</button>
+{% if saved_profile.updated_at %}<small>Updated {{saved_profile.updated_at|indate}}</small>{% endif %}

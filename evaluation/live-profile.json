@@ -1,0 +1,61 @@
+{
+  "answers": {
+    "concern": "My budget has changed",
+    "details": "Temporary family expenses for three months.",
+    "goal": [
+      "Long-term savings"
+    ],
+    "horizon": "Later than five years",
+    "experience": "I know the basics",
+    "format": "Step by step"
+  },
+  "profile": {
+    "status": "reviewed_ai",
+    "summary": {
+      "stable_preferences": [
+        {
+          "text": "I know the basics",
+          "answer_ids": [
+            "experience"
+          ]
+        },
+        {
+          "text": "Step by step",
+          "answer_ids": [
+            "format"
+          ]
+        }
+      ],
+      "current_situation": [
+        {
+          "text": "My budget has changed",
+          "answer_ids": [
+            "concern"
+          ]
+        },
+        {
+          "text": "Temporary family expenses for three months.",
+          "answer_ids": [
+            "details"
+          ]
+        }
+      ],
+      "goals": [
+        {
+          "text": "Long-term savings",
+          "answer_ids": [
+            "goal"
+          ]
+        },
+        {
+          "text": "Later than five years",
+          "answer_ids": [
+            "horizon"
+          ]
+        }
+      ],
+      "unknowns": []
+    },
+    "method": "AI selected relevant answer fields; code checked allowed groups and extracted exact user statements. No inferred personality, risk rating or invented facts."
+  }
+}

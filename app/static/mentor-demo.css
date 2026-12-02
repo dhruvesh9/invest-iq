@@ -1,0 +1,71 @@
+/* Public entry and optional tour. Magnetic Clarity tokens, shared with the app. */
+.demo-intro { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:var(--space-section); align-items:center; padding:20px 0 32px; }
+.demo-welcome { padding:12px 12px 12px 0; }
+.demo-welcome h1 { font-size:clamp(1.9rem,3.6vw,3.2rem); line-height:1.18; max-width:21ch; }
+.demo-welcome h1 span { color:var(--accent); }
+.demo-lead { color:var(--muted); max-width:54ch; font-size:1.08rem; margin:20px 0 24px; }
+.demo-entry-actions { display:flex; flex-wrap:wrap; gap:12px; }
+.demo-entry-actions button { min-height:48px; }
+.demo-access-note { color:var(--muted); max-width:56ch; font-size:.94rem; margin:16px 0 8px; }
+#demo-entry-status { min-height:1.6em; color:var(--accent); font-weight:500; }
+.demo-intro .text-action { display:inline-flex; min-height:44px; align-items:center; color:var(--accent); font-weight:500; }
+.demo-tour-preview { position:relative; padding:var(--space-card); }
+.demo-orb { float:right; margin:0 0 12px 12px; }
+.demo-orb svg { width:52px; height:52px; }
+.demo-tour-preview h2 { font-size:1.35rem; }
+.demo-tour-preview ol { padding-left:24px; margin:20px 0; }
+.demo-tour-preview li { padding-left:8px; margin:16px 0; }
+.demo-tour-preview li::marker { color:var(--accent); font-weight:700; }
+.demo-tour-preview li strong,.demo-tour-preview li span { display:block; }
+.demo-tour-preview li span { color:var(--muted); margin-top:4px; }
+.demo-try,.demo-notes { grid-column:1/-1; padding:var(--space-card); }
+.demo-try-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
+.demo-try-grid > div { padding:16px; background:var(--well); border:1px solid var(--border); border-radius:16px; }
+.demo-try-grid h3 { font-size:1rem; margin:10px 0 8px; }
+.demo-try-grid p { margin:0; color:var(--muted); }
+.demo-notes summary { min-height:44px; font-weight:600; }
+.demo-notes summary .icon { vertical-align:middle; margin-right:8px; }
+.demo-notes p { max-width:95ch; color:var(--muted); }
+#product-tour { position:fixed; inset:0; pointer-events:none; z-index:150; }
+.product-tour-highlight { position:fixed; border:2px solid var(--lavender); border-radius:18px; box-shadow:0 0 0 6px color-mix(in srgb,var(--lavender) 35%,transparent); outline:200vmax solid rgb(12 9 24 / .72); outline-offset:6px; pointer-events:none; transition:left .2s ease,top .2s ease,width .2s ease,height .2s ease; }
+html:has(#product-tour:not([hidden]) .product-tour-highlight:not([hidden])) { overflow:hidden; overscroll-behavior:none; }
+/* Step aside while the companion is open from a tour step; the tour resumes when it closes. */
+body.chat-is-open #product-tour { visibility:hidden; }
+.product-tour-card { position:fixed; right:24px; bottom:24px; width:min(430px,calc(100% - 32px)); max-height:calc(100dvh - 48px); overflow:auto; overscroll-behavior:contain; padding:20px; border-radius:20px; border:1px solid var(--border); background:var(--well); color:var(--ink); box-shadow:var(--shadow); pointer-events:auto; }
+.product-tour-top { display:flex; gap:12px; align-items:center; justify-content:space-between; margin-bottom:8px; }
+.product-tour-top .eyebrow { margin:0; }
+.product-tour-top button { padding:6px 12px; min-height:44px; }
+.product-tour-card h2 { font-size:1.2rem; margin-bottom:10px; }
+.product-tour-card p { margin:8px 0 12px; overflow-wrap:anywhere; }
+.product-tour-card .data-note { font-size:.94rem; }
+.product-tour-actions { display:flex; gap:12px; justify-content:flex-end; margin-top:16px; }
+.product-tour-actions button { min-width:88px; min-height:44px; }
+#product-tour-example { width:100%; margin:6px 0; white-space:normal; }
+@media (max-width:800px) {
+ .demo-intro { grid-template-columns:1fr; padding-top:8px; gap:20px; }
+ .demo-welcome { padding:8px 0; }
+ .demo-welcome h1 { max-width:24ch; }
+ .demo-try-grid { gap:12px; }
+}
+@media (max-width:540px) {
+ .demo-try-grid { grid-template-columns:1fr; }
+ .demo-entry-actions { flex-direction:column; }
+ .demo-entry-actions button { justify-content:center; width:100%; }
+ .product-tour-card { right:12px; bottom:12px; width:calc(100% - 24px); max-height:48dvh; padding:16px; }
+ .product-tour-card h2 { font-size:1.1rem; }
+ .product-tour-card .data-note { display:none; }
+}
+@media (prefers-reduced-motion:reduce) { .demo-intro *,#product-tour * { scroll-behavior:auto; animation:none; transition:none; } }
+
+/* Keep the floating launcher out of the tour; step 3 opens the companion from the highlighted link. */
+.product-tour-active .assistant-launcher { visibility:hidden; }
+
+.product-tour-disclosure { padding:10px 12px; border:1px solid var(--lavender); border-radius:12px; background:color-mix(in srgb,var(--lavender) 14%,var(--well)); color:var(--ink); font-weight:500; }
+
+.account-background { padding:var(--space-card); margin-bottom:var(--space-section); }
+
+/* Reuse the app's focus colors for a short, non-blocking navigation cue. */
+.agent-target-highlight { outline:3px solid var(--accent); outline-offset:4px; }
+.agent-back-to-chat { position:fixed; left:16px; bottom:16px; z-index:49; display:inline-flex; align-items:center; gap:8px; min-height:44px; background:var(--well); color:var(--ink); border:1px solid var(--border); box-shadow:var(--shadow); font-size:calc(14px * var(--font-scale,1)); }
+@media(max-width:540px){.agent-back-to-chat{left:12px;bottom:14px;padding:9px 12px;}}
+@media(prefers-reduced-motion:reduce){.agent-target-highlight{scroll-behavior:auto;transition:none;animation:none;}}

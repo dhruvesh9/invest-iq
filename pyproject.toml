@@ -1,0 +1,36 @@
+[project]
+name = "invest-iq"
+version = "0.1.0"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+  "fastapi==0.162.0",
+  "uvicorn==0.54.0",
+  "jinja2>=3.1.6,<4",
+  "httpx>=0.28,<1",
+  "openai==3.36.1",
+  "python-dotenv>=1.0,<2",
+  "psycopg[binary]>=3.2,<4",
+  "psycopg_pool>=3.2,<4"
+]
+
+[tool.uv]
+package = false
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*", "scripts*"]
+
+[tool.setuptools.package-data]
+app = ["templates/*", "static/**/*", "migrations/postgres/*.sql"]
+
+[tool.vercel]
+entrypoint = "app.main:app"
+
+# Only reviewed public assets live in app/static. Authentication and private
+# responses remain in the function and must never be cached at the CDN.
+[tool.vercel.fastapi.static]
+cdn = true
+exclude = false

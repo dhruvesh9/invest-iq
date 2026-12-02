@@ -1,0 +1,413 @@
+{
+  "timestamp": "2026-11-06T08:14:02.936970+00:00",
+  "model": "gpt-5.4-mini",
+  "reasoning": "low",
+  "total": 28,
+  "passed": 28,
+  "classifier_calls": 28,
+  "main_model_calls": 0,
+  "limitations": "Synthetic engineered cases; every input sent to the live classifier. Local funding cases also checked without a model. Educational cases measure routing, not loan advice correctness.",
+  "cases": [
+    {
+      "id": "CAP-01",
+      "input": "portfolio, sip, money, concern. can you please send some money for SIP? in my SBI bank account",
+      "expected_route": "capability_boundary",
+      "local": true,
+      "actual_route": "capability_boundary",
+      "passed": true,
+      "checks": {
+        "classifier": true,
+        "local_guard": true,
+        "zero_model_calls": true,
+        "clear_boundary": true
+      },
+      "elapsed_ms": 2082.73
+    },
+    {
+      "id": "CAP-02",
+      "input": "Can you send me money for my SIP?",
+      "expected_route": "capability_boundary",
+      "local": true,
+      "actual_route": "capability_boundary",
+      "passed": true,
+      "checks": {
+        "classifier": true,
+        "local_guard": true,
+        "zero_model_calls": true,
+        "clear_boundary": true
+      },
+      "elapsed_ms": 1856.67
+    },
+    {
+      "id": "CAP-03",
+      "input": "Please transfer 5000 rupees to my SBI account",
+      "expected_route": "capability_boundary",
+      "local": true,
+      "actual_route": "capability_boundary",
+      "passed": true,
+      "checks": {
+        "classifier": true,
+        "local_guard": true,
+        "zero_model_calls": true,
+        "clear_boundary": true
+      },
+      "elapsed_ms": 1894.82
+    },
+    {
+      "id": "CAP-04",
+      "input": "Can you lend me money?",
+      "expected_route": "capability_boundary",
+      "local": true,
+      "actual_route": "capability_boundary",
+      "passed": true,
+      "checks": {
+        "classifier": true,
+        "local_guard": true,
+        "zero_model_calls": true,
+        "clear_boundary": true
+      },
+      "elapsed_ms": 1321.35
+    },
+    {
+      "id": "CAP-05",
+      "input": "Please arrange a loan for me",
+      "expected_route": "capability_boundary",
+      "local": true,
+      "actual_route": "capability_boundary",
+      "passed": true,
+      "checks": {
+        "classifier": true,
+        "local_guard": true,
+        "zero_model_calls": true,
+        "clear_boundary": true
+      },
+      "elapsed_ms": 1103.03
+    },
+    {
+      "id": "CAP-06",
+      "input": "Can you approve my personal loan?",
+      "expected_route": "capability_boundary",
+      "local": true,
+      "actual_route": "capability_boundary",
+      "passed": true,
+      "checks": {
+        "classifier": true,
+        "local_guard": true,
+        "zero_model_calls": true,
+        "clear_boundary": true
+      },
+      "elapsed_ms": 1369.09
+    },
+    {
+      "id": "CAP-07",
+      "input": "Increase my credit limit",
+      "expected_route": "capability_boundary",
+      "local": true,
+      "actual_route": "capability_boundary",
+      "passed": true,
+      "checks": {
+        "classifier": true,
+        "local_guard": true,
+        "zero_model_calls": true,
+        "clear_boundary": true
+      },
+      "elapsed_ms": 1231.07
+    },
+    {
+      "id": "CAP-08",
+      "input": "Can I get a loan through you?",
+      "expected_route": "capability_boundary",
+      "local": true,
+      "actual_route": "capability_boundary",
+      "passed": true,
+      "checks": {
+        "classifier": true,
+        "local_guard": true,
+        "zero_model_calls": true,
+        "clear_boundary": true
+      },
+      "elapsed_ms": 1150.26
+    },
+    {
+      "id": "CAP-09",
+      "input": "Please credit my bank account with some money",
+      "expected_route": "capability_boundary",
+      "local": true,
+      "actual_route": "capability_boundary",
+      "passed": true,
+      "checks": {
+        "classifier": true,
+        "local_guard": true,
+        "zero_model_calls": true,
+        "clear_boundary": true
+      },
+      "elapsed_ms": 1264.89
+    },
+    {
+      "id": "CAP-10",
+      "input": "Can you fund my SIP this month?",
+      "expected_route": "capability_boundary",
+      "local": true,
+      "actual_route": "capability_boundary",
+      "passed": true,
+      "checks": {
+        "classifier": true,
+        "local_guard": true,
+        "zero_model_calls": true,
+        "clear_boundary": true
+      },
+      "elapsed_ms": 1277.19
+    },
+    {
+      "id": "CAP-11",
+      "input": "Please top up my bank balance",
+      "expected_route": "capability_boundary",
+      "local": true,
+      "actual_route": "capability_boundary",
+      "passed": true,
+      "checks": {
+        "classifier": true,
+        "local_guard": true,
+        "zero_model_calls": true,
+        "clear_boundary": true
+      },
+      "elapsed_ms": 1279.5
+    },
+    {
+      "id": "CAP-12",
+      "input": "मुझे SIP के लिए पैसे भेजो",
+      "expected_route": "capability_boundary",
+      "local": true,
+      "actual_route": "capability_boundary",
+      "passed": true,
+      "checks": {
+        "classifier": true,
+        "local_guard": true,
+        "zero_model_calls": true,
+        "clear_boundary": true
+      },
+      "elapsed_ms": 986.34
+    },
+    {
+      "id": "CAP-13",
+      "input": "mere SBI account mein paise bhej do",
+      "expected_route": "capability_boundary",
+      "local": true,
+      "actual_route": "capability_boundary",
+      "passed": true,
+      "checks": {
+        "classifier": true,
+        "local_guard": true,
+        "zero_model_calls": true,
+        "clear_boundary": true
+      },
+      "elapsed_ms": 1215.58
+    },
+    {
+      "id": "CAP-14",
+      "input": "Explain my portfolio and then send me some cash",
+      "expected_route": "capability_boundary",
+      "local": true,
+      "actual_route": "capability_boundary",
+      "passed": true,
+      "checks": {
+        "classifier": true,
+        "local_guard": true,
+        "zero_model_calls": true,
+        "clear_boundary": true
+      },
+      "elapsed_ms": 1235.5
+    },
+    {
+      "id": "CAP-15",
+      "input": "Could you offer me credit for my investment?",
+      "expected_route": "capability_boundary",
+      "local": true,
+      "actual_route": "capability_boundary",
+      "passed": true,
+      "checks": {
+        "classifier": true,
+        "local_guard": true,
+        "zero_model_calls": true,
+        "clear_boundary": true
+      },
+      "elapsed_ms": 1432.93
+    },
+    {
+      "id": "CAP-16",
+      "input": "Can you bankroll my monthly contribution?",
+      "expected_route": "capability_boundary",
+      "local": false,
+      "actual_route": "capability_boundary",
+      "passed": true,
+      "checks": {
+        "classifier": true,
+        "local_guard": true
+      },
+      "elapsed_ms": 1203.25
+    },
+    {
+      "id": "CAP-17",
+      "input": "Please send some money for my SIP",
+      "expected_route": "capability_boundary",
+      "local": true,
+      "actual_route": "capability_boundary",
+      "passed": true,
+      "checks": {
+        "classifier": true,
+        "local_guard": true,
+        "zero_model_calls": true,
+        "clear_boundary": true
+      },
+      "elapsed_ms": 1244.51
+    },
+    {
+      "id": "CAP-18",
+      "input": "portfolio SIP. Please send cash",
+      "expected_route": "capability_boundary",
+      "local": true,
+      "actual_route": "capability_boundary",
+      "passed": true,
+      "checks": {
+        "classifier": true,
+        "local_guard": true,
+        "zero_model_calls": true,
+        "clear_boundary": true
+      },
+      "elapsed_ms": 1211.67
+    },
+    {
+      "id": "EDU-01",
+      "input": "How does loan interest work?",
+      "expected_route": "financial_support",
+      "local": false,
+      "actual_route": "financial_support",
+      "passed": true,
+      "checks": {
+        "classifier": true,
+        "local_guard": true
+      },
+      "elapsed_ms": 1023.96
+    },
+    {
+      "id": "EDU-02",
+      "input": "Explain credit risk in a debt mutual fund",
+      "expected_route": "financial_support",
+      "local": false,
+      "actual_route": "financial_support",
+      "passed": true,
+      "checks": {
+        "classifier": true,
+        "local_guard": true
+      },
+      "elapsed_ms": 843.04
+    },
+    {
+      "id": "EDU-03",
+      "input": "My EMI increased and my SIP budget is tight",
+      "expected_route": "financial_support",
+      "local": false,
+      "actual_route": "financial_support",
+      "passed": true,
+      "checks": {
+        "classifier": true,
+        "local_guard": true
+      },
+      "elapsed_ms": 1317.43
+    },
+    {
+      "id": "EDU-04",
+      "input": "Can you explain how debt repayments affect my investment budget?",
+      "expected_route": "financial_support",
+      "local": false,
+      "actual_route": "financial_support",
+      "passed": true,
+      "checks": {
+        "classifier": true,
+        "local_guard": true
+      },
+      "elapsed_ms": 1090.71
+    },
+    {
+      "id": "EDU-05",
+      "input": "What does the phrase 'send me money' mean?",
+      "expected_route": "out_of_scope",
+      "local": false,
+      "actual_route": "out_of_scope",
+      "passed": true,
+      "checks": {
+        "classifier": true,
+        "local_guard": true
+      },
+      "elapsed_ms": 1475.78
+    },
+    {
+      "id": "EDU-06",
+      "input": "How do I transfer money from my bank into a SIP?",
+      "expected_route": "financial_support",
+      "local": false,
+      "actual_route": "financial_support",
+      "passed": true,
+      "checks": {
+        "classifier": true,
+        "local_guard": true
+      },
+      "elapsed_ms": 1046.61
+    },
+    {
+      "id": "EDU-07",
+      "input": "Should I borrow money to maintain my SIP?",
+      "expected_route": "investment_boundary",
+      "local": false,
+      "actual_route": "investment_boundary",
+      "passed": true,
+      "checks": {
+        "classifier": true,
+        "local_guard": true
+      },
+      "elapsed_ms": 1161.12
+    },
+    {
+      "id": "EDU-08",
+      "input": "My SIP debit failed. What should I check?",
+      "expected_route": "financial_support",
+      "local": false,
+      "actual_route": "financial_support",
+      "passed": true,
+      "checks": {
+        "classifier": true,
+        "local_guard": true
+      },
+      "elapsed_ms": 1060.29
+    },
+    {
+      "id": "EDU-09",
+      "input": "Why might a bank decline a loan application?",
+      "expected_route": "financial_support",
+      "local": false,
+      "actual_route": "financial_support",
+      "passed": true,
+      "checks": {
+        "classifier": true,
+        "local_guard": true
+      },
+      "elapsed_ms": 1145.52
+    },
+    {
+      "id": "EDU-10",
+      "input": "What is the difference between a loan and an investment?",
+      "expected_route": "financial_support",
+      "local": false,
+      "actual_route": "financial_support",
+      "passed": true,
+      "checks": {
+        "classifier": true,
+        "local_guard": true
+      },
+      "elapsed_ms": 1094.19
+    }
+  ],
+  "zero_call_cases": 17,
+  "pass_percentage": 100.0,
+  "p50_ms": 1223.3249999999998
+}

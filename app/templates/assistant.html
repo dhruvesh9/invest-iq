@@ -1,0 +1,22 @@
+{% from 'icons.html' import icon, orb %}
+{% from 'tooltips.html' import help %}
+<button id="assistant-launcher" class="assistant-launcher" type="button" aria-controls="assistant" aria-expanded="false" aria-describedby="assistant-launcher-hint">{{orb()}}<span>Ask AI</span><span class="assistant-launcher-hint" id="assistant-launcher-hint" aria-hidden="true">Find a control or understand what it does.</span></button>
+<div id="assistant-backdrop" class="assistant-backdrop" hidden aria-hidden="true"></div>
+<div id="assistant" class="assistant assistant-drawer" hidden role="dialog" aria-modal="true" aria-labelledby="assistant-title" tabindex="-1" data-chat-state="loading" data-user-id="{{chat_user_id}}" data-sip-id="{{chat_sip_id|default('')}}" data-fund-code="{{chat_fund_code|default('')}}">
+  <div class="assistant-heading"><div class="assistant-brand">{{orb()}}<h2 id="assistant-title">Invest IQ</h2><span id="agent-mode" class="pill">{% if mode=='offline' %}Offline mode{% else %}Live AI{% endif %}</span></div><div class="assistant-header-tools">{{help('About', 'Local rules, no AI calls. Chats are saved in this browser workspace. You confirm any change yourself.' if mode=='offline' else 'AI selects a contextual workflow using your saved profile, account snapshot and reviewed sources. Exact content checks and a separate model review screen responses. Checks can miss errors.')}}<button id="close-assistant" class="icon-button" type="button" aria-label="Close assistant">{{icon('close')}}</button></div></div>
+  <div class="conversation-toolbar">
+    <div class="conversation-select">
+      <select id="conversation-picker" aria-label="Chat history" hidden></select>
+      <button id="conversation-trigger" class="conversation-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="conversation-options" aria-label="Choose a saved chat" disabled>{{icon('brief')}}<span id="conversation-title">Your chats</span><svg class="picker-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>
+      <div id="conversation-menu" class="conversation-menu" popover="manual" hidden><p class="conversation-menu-heading">Saved chats</p><div id="conversation-options" class="conversation-options" role="listbox" aria-label="Saved chats"></div></div>
+    </div>
+    <button id="new-chat" type="button">{{icon('plus')}}New chat</button>
+  </div>
+  <p id="chat-status" class="sr-only" role="status">Loading chat…</p>
+  <p class="chat-context"{% if not chat_context_label %} hidden{% endif %}>{{icon('brief')}}<span>{{chat_context_label}}</span></p>
+  <div class="assistant-welcome"><h3>How can I help?</h3></div>
+  <div class="prompts"><button data-prompt="What options do I have? Money is tight this month.">{{icon('explain')}}SIP options</button><button data-prompt="Open my midcap SIP">{{icon('navigate')}}Find a control</button><button data-prompt="Summarise my portfolio snapshot">{{icon('brief')}}Portfolio summary</button></div>
+  <div id="chat-log" aria-live="polite" aria-busy="true"></div>
+  <form id="chat-form"><label class="sr-only" for="question">Your question</label><textarea id="question" maxlength="1500" required placeholder="Ask about your SIP…"></textarea><button id="send" type="submit" disabled>Send {{icon('send')}}</button></form>
+  <details class="assistant-boundary"><summary>{{icon('shield')}}Educational support · Your decisions stay yours</summary><p>{{invest_iq_disclaimer}}</p></details>
+</div>

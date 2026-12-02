@@ -1,0 +1,11 @@
+{
+  "source_url": "https://portal.amfiindia.com/spages/NAVAll.txt",
+  "checked_on": "2026-10-31",
+  "method": "Four manually transcribed scheme rows from AMFI's public NAV report. Static snapshot; not a live price feed. These funds are test fixtures, not recommendations.",
+  "funds": [
+    {"scheme_code": "120716", "name": "UTI Nifty 50 Index Fund", "plan": "Direct Plan", "option": "Growth", "nav": "162.3751", "nav_date": "2026-10-30"},
+    {"scheme_code": "118989", "name": "HDFC Mid Cap Fund", "plan": "Direct Plan", "option": "Growth Option", "nav": "215.986", "nav_date": "2026-10-30"},
+    {"scheme_code": "147622", "name": "Motilal Oswal Nifty Midcap 150 Index Fund", "plan": "Direct Plan", "option": "Growth", "nav": "38.2304", "nav_date": "2026-10-30"},
+    {"scheme_code": "118987", "name": "HDFC Corporate Bond Fund", "plan": "Direct Plan", "option": "Growth Option", "nav": "34.9313", "nav_date": "2026-10-30"}
+  ]
+}

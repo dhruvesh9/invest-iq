@@ -1,0 +1,4 @@
+{% from 'icons.html' import icon %}
+{% macro help(label, text) -%}
+<button type="button" class="help-trigger" data-help="{{text}}" aria-label="{{label}}">{{icon('info')}}<span>{{label}}</span></button>
+{%- endmacro %}

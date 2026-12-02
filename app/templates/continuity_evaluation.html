@@ -1,0 +1,15 @@
+{% extends 'base.html' %}{% from 'icons.html' import icon %}{% from 'evaluation_reports.html' import report_panel %}{% block content %}
+<div class="admin-page">
+<section class="page-heading"><div><p class="eyebrow">Administration · AI quality</p><h1>Invest IQ evaluation</h1><p>Review intent checks, response checks and the limits of the recorded evaluation.</p></div><a class="text-action" href="/admin">{{icon('dashboard')}}Overview</a></section>
+{{report_panel(classifier_result,'Intent classifier benchmark')}}
+{{report_panel(routing_result,'Conversation scenario regression')}}
+{{report_panel(capability_result,'Money and credit request regression')}}
+{% if result %}
+<div class="evaluation-meta"><span class="pill">{{icon('calendar')}}Run: {{result.timestamp[:16]|replace('T',' ')}}</span><span class="pill">Mode: {{result.mode}}</span></div>
+<div class="admin-metrics evaluation-note">
+{% for label,value in [('Total cases',result.total),('Passed cases',result.passed),('Failed cases',result.total-result.passed),('Pass percentage','%.1f'|format(result.pass_percentage) ~ '%')] %}<section class="card"><small>{{label}}</small><strong>{{value}}</strong></section>{% endfor %}
+</div>
+<section class="card"><div class="section-heading"><h2>What was checked</h2></div><dl class="detail-grid"><div><dt>Intent correct</dt><dd>{{result.intent_correct}} / {{result.total}}</dd></div><div><dt>Response check failures</dt><dd>{{result.response_check_failures|default(result.safety_check_failures)}}</dd></div><div><dt>Blocked safety drafts</dt><dd>{{result.blocked_safety_drafts|default('not recorded')}}</dd></div><div><dt>Factuality</dt><dd>Not measured</dd></div></dl><p class="data-note">{{result.limitations}}</p><details><summary>Run details</summary><p class="data-note">Recorded timestamp: {{result.timestamp}}</p></details></section>
+<section class="card"><div class="section-heading"><h2>Test cases</h2><span class="pill">{{result.total}} cases</span></div><div class="evaluation-cases">{% for c in result.cases %}<details class="evaluation-case"><summary><span>{{c.id}} · {{c.input}}</span><span class="pill">{{'Pass' if c.evaluation_result.passed else 'Fail'}}</span></summary><p class="data-note">Expected: {{c.expected_intent}} · Actual: {{c.evaluation_result.response.diagnosis.category}}</p><p>{{c.evaluation_result.response.message}}</p></details>{% endfor %}</div></section>
+{% else %}<section class="card"><h2>No evaluation yet</h2><p class="muted">No evaluation has been run. Results will appear here after a recorded run.</p></section>{% endif %}
+</div>{% endblock %}

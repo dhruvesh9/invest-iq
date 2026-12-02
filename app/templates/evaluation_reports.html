@@ -1,0 +1,11 @@
+{% macro report_panel(report,title) %}
+{% if report %}
+<section class="card">
+  <div class="section-heading"><h2>{{title}}</h2><span class="pill">{{report.timestamp[:16]|replace('T',' ')}}</span></div>
+  <p class="data-note">{% if report.model is defined %}Classifier: {{report.model}} · Reasoning: {{report.reasoning}}{% else %}Mode: {{report.mode}} · Router: {{report.models.router}} · Main model: {{report.models.main}}{% endif %}</p>
+  <dl class="detail-grid"><div><dt>Passed</dt><dd>{{report.passed}} / {{report.total}}</dd></div><div><dt>Pass percentage</dt><dd>{{'%.1f'|format(report.pass_percentage)}}%</dd></div><div><dt>Median test time</dt><dd>{% if report.p50_ms<1 %}&lt;1 ms{% else %}{{'%.0f'|format(report.p50_ms)}} ms{% endif %}</dd></div><div><dt>{% if report.p95_ms is defined %}95th percentile{% else %}Zero-model-call cases{% endif %}</dt><dd>{% if report.p95_ms is defined %}{{'%.0f'|format(report.p95_ms)}} ms{% else %}{{report.zero_call_cases}}{% endif %}</dd></div></dl>
+  <p class="data-note">{{report.limitations}}</p>
+  <details><summary>Inspect {{report.total}} cases and failures</summary><div class="evaluation-cases">{% for c in report.cases %}<details class="evaluation-case"><summary><span>{{c.id}} · {{c.input}}</span><span class="pill">{{'Pass' if c.passed else 'Fail'}}</span></summary><p class="data-note">Expected: {{c.expected_route}} · Actual: {{c.actual_route}} · {{'%.0f'|format(c.elapsed_ms)}} ms</p>{% if c.checks is defined %}<p class="data-note">{% for name,passed in c.checks.items() %}{{name|replace('_',' ')}}: {{'pass' if passed else 'fail'}}{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}{% if c.model_calls is defined %}<p class="data-note">Model calls: {{c.model_calls|length}}</p>{% endif %}</details>{% endfor %}</div></details>
+</section>
+{% endif %}
+{% endmacro %}

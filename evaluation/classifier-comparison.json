@@ -1,0 +1,51 @@
+{
+  "runs": [
+    {
+      "timestamp": "2026-11-06T07:40:32.473512+00:00",
+      "model": "gpt-5-nano",
+      "reasoning": "minimal",
+      "total": 100,
+      "passed": 90,
+      "pass_percentage": 90.0,
+      "p50_ms": 912.8399999999999,
+      "p95_ms": 1261.4
+    },
+    {
+      "timestamp": "2026-11-06T07:43:04.523287+00:00",
+      "model": "gpt-5-nano",
+      "reasoning": "minimal",
+      "total": 100,
+      "passed": 95,
+      "pass_percentage": 95.0,
+      "p50_ms": 1195.6950000000002,
+      "p95_ms": 1533.63
+    },
+    {
+      "timestamp": "2026-11-06T07:45:16.462340+00:00",
+      "model": "gpt-5.4-mini",
+      "reasoning": "low",
+      "total": 100,
+      "passed": 98,
+      "pass_percentage": 98.0,
+      "p50_ms": 1202.5,
+      "p95_ms": 1746.75
+    },
+    {
+      "timestamp": "2026-11-06T07:45:32.573707+00:00",
+      "model": "gpt-5.4",
+      "reasoning": "medium",
+      "total": 100,
+      "passed": 98,
+      "pass_percentage": 98.0,
+      "p50_ms": 1555.035,
+      "p95_ms": 2781.62
+    }
+  ],
+  "recommendation": {
+    "router_model": "gpt-5.4-mini",
+    "router_reasoning": "low",
+    "main_model": "gpt-5.4",
+    "main_reasoning": "medium"
+  },
+  "limitations": "Same engineered 100-question set, actual model calls; not a statistical significance study or production load test. Nano initial run used an earlier prompt."
+}

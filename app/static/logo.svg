@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Invest IQ</title>
+  <defs><linearGradient id="brand" x2="1" y2="1"><stop stop-color="#9575cd"/><stop offset="1" stop-color="#81d4fa"/></linearGradient></defs>
+  <rect x="2" y="2" width="60" height="60" rx="18" fill="#f8f4ff" stroke="url(#brand)" stroke-width="3"/>
+  <path d="M14 21h10m-5 0v22m-5 0h10" fill="none" stroke="#593887" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="40" cy="32" rx="11" ry="13" fill="none" stroke="#593887" stroke-width="4"/>
+  <path d="m43 39 9 10" stroke="#593887" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="51" cy="15" r="4" fill="#ffab91"/>
+</svg>

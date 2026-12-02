@@ -1,0 +1,11 @@
+.env
+.env.*
+.local
+.venv
+**/__pycache__
+**/*.pyc
+*_HAR
+*.har
+tests
+docs
+*.source-backup.zip

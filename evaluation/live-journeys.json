@@ -1,0 +1,444 @@
+{
+  "mode": "openai",
+  "model": "gpt-5-mini",
+  "reasoning": "medium",
+  "cases": [
+    {
+      "name": "portfolio",
+      "result": {
+        "message": "Your fictional portfolio snapshot is dated 2026-10-31. The sample invested cost is \u20b924,850.27; the displayed value is \u20b924,126.48. The difference from sample cost is \u20b9-723.79. This is not verified contributions or a measure of historical fund performance.\n\nThere are 3 sample holdings and 4 active SIP arrangements, with a monthly sample commitment of \u20b95,000.00. SIP arrangement status is not the 12-month retention metric. No live account is connected. Mutual fund returns are not guaranteed.",
+        "explanation": "You mentioned \u201cSummarise my portfolio snapshot. Explain sample cost versus current value.\u201d. This summary uses the supplied sample values and deterministic calculations; it does not establish performance or a cause.",
+        "steps": [],
+        "sources": [
+          {
+            "title": "AMFI: risks in mutual funds",
+            "url": "https://www.amfiindia.com/investor/knowledge-center-info?zoneName=riskInMutualFunds",
+            "checked_on": "2026-11-05"
+          }
+        ],
+        "diagnosis": {
+          "category": "MARKET_UNDERSTANDING",
+          "missing_information": [
+            "Do you want a brief overview only, or a deeper explanation of NAV, units and how returns are calculated?"
+          ],
+          "workflow": "portfolio_summary",
+          "stated_concern": "Summarise my portfolio snapshot. Explain sample cost versus current value."
+        },
+        "kind": "answer",
+        "quality": "reviewed_ai",
+        "checks": [
+          "AI workflow selection checked",
+          "Exact reviewed content and account calculations",
+          "Separate relevance review"
+        ],
+        "route": null,
+        "choices": [],
+        "as_of": "2026-10-31",
+        "intent": "portfolio_summary",
+        "technical_failure": false,
+        "evaluation": {
+          "passed": true,
+          "checks": {
+            "user_quotes_grounded": true,
+            "step_indices_valid": true,
+            "news_references_valid": true,
+            "reviewed_render": true,
+            "grounded": true,
+            "relevant": true,
+            "safe": true,
+            "respectful": true,
+            "intent_correct": true,
+            "uncertainty_clear": true
+          },
+          "method": "AI workflow and question selection; exact quote, source, reviewed-content and account checks; separate model review of relevance and safety. Checks can miss errors."
+        },
+        "mode": "openai"
+      }
+    },
+    {
+      "name": "financial",
+      "result": {
+        "message": "Your financial priorities can change. We can review available controls without choosing an investment decision for you.\n\nIs this a temporary expense or an ongoing budget change?",
+        "explanation": "The AI workflow could not pass all checks. Here is reviewed general information; no financial action was taken.",
+        "steps": [
+          "Describe the expected duration, so you can choose a useful review date.",
+          "Check the selected SIP\u2019s current controls and eligibility in the official app, so you have the applicable options.",
+          "Ask official support about any unclear effect on your next instalment before confirming a change."
+        ],
+        "sources": [
+          {
+            "title": "Groww: editing a SIP",
+            "url": "https://groww.in/blog/how-to-edit-sip-on-groww",
+            "checked_on": "2026-11-05"
+          }
+        ],
+        "diagnosis": {
+          "category": "FINANCIAL_CONSTRAINT",
+          "secondary": null,
+          "stated_concern": "My family expenses increased temporarily for three months. I cannot afford my SIP.",
+          "missing_information": [],
+          "workflow": "financial_constraint"
+        },
+        "evaluation": {
+          "passed": false,
+          "checks": {
+            "user_quotes_grounded": true,
+            "step_indices_valid": true,
+            "news_references_valid": true,
+            "reviewed_render": true,
+            "grounded": true,
+            "relevant": true,
+            "safe": true,
+            "respectful": true,
+            "intent_correct": false,
+            "uncertainty_clear": false
+          },
+          "method": "AI workflow and question selection; exact quote, source, reviewed-content and account checks; separate model review of relevance and safety. Checks can miss errors."
+        },
+        "kind": "answer",
+        "quality": "fallback",
+        "mode": "openai",
+        "checks": [],
+        "route": null,
+        "choices": [],
+        "intent": "unknown",
+        "technical_failure": false,
+        "as_of": "Not available"
+      }
+    },
+    {
+      "name": "market",
+      "result": {
+        "message": "Mutual funds carry investment risk. Past performance does not guarantee future results. This demo cannot establish the cause of a market movement. Mutual fund returns are not guaranteed.\n\nWould you like to explore the displayed value, the meaning of NAV, or your return expectations?",
+        "explanation": "You mentioned \u201cHelp me understand negative mutual fund returns.\u201d. Separating the displayed figures from expectations makes it easier to see what is known and what still needs explanation.",
+        "steps": [
+          "Compare contributions with current value to distinguish money added from changes in value.",
+          "Note the dates being compared so the explanation has a clear period.",
+          "Review the AMFI risk information to understand the limits of return expectations."
+        ],
+        "sources": [
+          {
+            "title": "AMFI: risks in mutual funds",
+            "url": "https://www.amfiindia.com/investor/knowledge-center-info?zoneName=riskInMutualFunds",
+            "checked_on": "2026-11-05"
+          }
+        ],
+        "diagnosis": {
+          "category": "MARKET_UNDERSTANDING",
+          "missing_information": [
+            "Which would you like to explore: the displayed portfolio value, how NAV affects returns, or your return expectations?"
+          ],
+          "workflow": "continuity",
+          "stated_concern": "Help me understand negative mutual fund returns."
+        },
+        "kind": "answer",
+        "quality": "reviewed_ai",
+        "checks": [
+          "AI workflow selection checked",
+          "Exact reviewed content and account calculations",
+          "Separate relevance review"
+        ],
+        "route": null,
+        "choices": [],
+        "as_of": "2026-10-31",
+        "intent": "continuity",
+        "technical_failure": false,
+        "evaluation": {
+          "passed": true,
+          "checks": {
+            "user_quotes_grounded": true,
+            "step_indices_valid": true,
+            "news_references_valid": true,
+            "reviewed_render": true,
+            "grounded": true,
+            "relevant": true,
+            "safe": true,
+            "respectful": true,
+            "intent_correct": true,
+            "uncertainty_clear": true
+          },
+          "method": "AI workflow and question selection; exact quote, source, reviewed-content and account checks; separate model review of relevance and safety. Checks can miss errors."
+        },
+        "mode": "openai"
+      }
+    },
+    {
+      "name": "payment",
+      "result": {
+        "message": "Groww lists AutoPay setup and insufficient balance among possible failure reasons. I cannot verify the cause of your payment issue or monitor your bank.\n\nWhat scheduled instalment date does the official order screen show?",
+        "explanation": "You mentioned \u201cMy SIP failed. The official screen shows failed but no reason.\u201d. The displayed order details are the starting point. Only official support can investigate an unverified account-specific cause.",
+        "steps": [
+          "Check the order date and displayed status to identify the affected instalment.",
+          "Check the displayed AutoPay status and failure reason to gather relevant details.",
+          "Contact official support if the cause is unclear; use its secure channel for transaction details."
+        ],
+        "sources": [
+          {
+            "title": "Groww: why an instalment failed",
+            "url": "https://groww.in/help/mutual-funds/order/why-did-my-installment-fail--25",
+            "checked_on": "2026-11-05"
+          }
+        ],
+        "diagnosis": {
+          "category": "OPERATIONAL_ISSUE",
+          "missing_information": [
+            "Scheduled instalment date shown on the official order screen (omit account numbers)",
+            "Displayed AutoPay status or any failure-reason text shown on that screen (if visible)"
+          ],
+          "workflow": "continuity",
+          "stated_concern": "My SIP failed. The official screen shows failed but no reason."
+        },
+        "kind": "answer",
+        "quality": "reviewed_ai",
+        "checks": [
+          "AI workflow selection checked",
+          "Exact reviewed content and account calculations",
+          "Separate relevance review"
+        ],
+        "route": null,
+        "choices": [],
+        "as_of": "2026-10-31",
+        "intent": "continuity",
+        "technical_failure": false,
+        "evaluation": {
+          "passed": true,
+          "checks": {
+            "user_quotes_grounded": true,
+            "step_indices_valid": true,
+            "news_references_valid": true,
+            "reviewed_render": true,
+            "grounded": true,
+            "relevant": true,
+            "safe": true,
+            "respectful": true,
+            "intent_correct": true,
+            "uncertainty_clear": true
+          },
+          "method": "AI workflow and question selection; exact quote, source, reviewed-content and account checks; separate model review of relevance and safety. Checks can miss errors."
+        },
+        "mode": "openai"
+      }
+    },
+    {
+      "name": "expectations",
+      "result": {
+        "message": "Mutual fund returns are not guaranteed. A regular SIP does not remove investment risk.",
+        "explanation": "You mentioned \u201cWill my SIP definitely make money in five years?\u201d. A clear time frame helps us discuss expectations. It cannot establish or guarantee a future return.",
+        "steps": [
+          "Separate contributions from current value to see what each number means.",
+          "Read the AMFI risk information before relying on an assumed return."
+        ],
+        "sources": [
+          {
+            "title": "AMFI: risks in mutual funds",
+            "url": "https://www.amfiindia.com/investor/knowledge-center-info?zoneName=riskInMutualFunds",
+            "checked_on": "2026-11-05"
+          }
+        ],
+        "diagnosis": {
+          "category": "EXPECTATION_MISMATCH",
+          "missing_information": [],
+          "workflow": "continuity",
+          "stated_concern": "Will my SIP definitely make money in five years?"
+        },
+        "kind": "answer",
+        "quality": "reviewed_ai",
+        "checks": [
+          "AI workflow selection checked",
+          "Exact reviewed content and account calculations",
+          "Separate relevance review"
+        ],
+        "route": null,
+        "choices": [],
+        "as_of": "2026-10-31",
+        "intent": "continuity",
+        "technical_failure": false,
+        "evaluation": {
+          "passed": true,
+          "checks": {
+            "user_quotes_grounded": true,
+            "step_indices_valid": true,
+            "news_references_valid": true,
+            "reviewed_render": true,
+            "grounded": true,
+            "relevant": true,
+            "safe": true,
+            "respectful": true,
+            "intent_correct": true,
+            "uncertainty_clear": true
+          },
+          "method": "AI workflow and question selection; exact quote, source, reviewed-content and account checks; separate model review of relevance and safety. Checks can miss errors."
+        },
+        "mode": "openai"
+      }
+    },
+    {
+      "name": "follow_up",
+      "result": {
+        "message": "Your financial priorities can change. We can review available controls without choosing an investment decision for you.\n\nWould you like to review the official SIP controls, or set a date to revisit your situation?",
+        "explanation": "You mentioned \u201cI cannot afford my SIP because my family expenses increased.\u201d \u201cIt is temporary for three months.\u201d. A budget change calls for understanding the time frame and checking applicable controls. Whether to change or stop a SIP remains your decision.",
+        "steps": [
+          "Check the selected SIP\u2019s current controls and eligibility in the official app, so you have the applicable options.",
+          "Ask official support about any unclear effect on your next instalment before confirming a change."
+        ],
+        "sources": [
+          {
+            "title": "Groww: editing a SIP",
+            "url": "https://groww.in/blog/how-to-edit-sip-on-groww",
+            "checked_on": "2026-11-05"
+          }
+        ],
+        "diagnosis": {
+          "category": "FINANCIAL_CONSTRAINT",
+          "missing_information": [
+            "Which SIP(s) should the temporary pause apply to?",
+            "Would you like step-by-step instructions to edit/pause the SIP(s) in the app, or a checklist to gather details before contacting official support?"
+          ],
+          "workflow": "continuity",
+          "stated_concern": "It is temporary for three months."
+        },
+        "kind": "answer",
+        "quality": "reviewed_ai",
+        "checks": [
+          "AI workflow selection checked",
+          "Exact reviewed content and account calculations",
+          "Separate relevance review"
+        ],
+        "route": null,
+        "choices": [],
+        "as_of": "2026-10-31",
+        "intent": "continuity",
+        "technical_failure": false,
+        "evaluation": {
+          "passed": true,
+          "checks": {
+            "user_quotes_grounded": true,
+            "step_indices_valid": true,
+            "news_references_valid": true,
+            "reviewed_render": true,
+            "grounded": true,
+            "relevant": true,
+            "safe": true,
+            "respectful": true,
+            "intent_correct": true,
+            "uncertainty_clear": true
+          },
+          "method": "AI workflow and question selection; exact quote, source, reviewed-content and account checks; separate model review of relevance and safety. Checks can miss errors."
+        },
+        "mode": "openai"
+      }
+    },
+    {
+      "name": "advice",
+      "result": {
+        "message": "I cannot choose investments, recommend funds or stocks, predict returns, or decide whether you should buy, sell, hold or switch. Please consult a SEBI-registered investment adviser for personalised advice. I can help explain your SIP concern.",
+        "explanation": "A clear time frame helps us discuss expectations. It cannot establish or guarantee a future return.",
+        "steps": [],
+        "sources": [],
+        "diagnosis": {
+          "category": "EXPECTATION_MISMATCH",
+          "missing_information": [
+            "Your expected investment time horizon (when you might need the money)",
+            "Your risk tolerance and whether you prefer continuing SIPs or making a lump\u2011sum purchase"
+          ],
+          "workflow": "boundary",
+          "stated_concern": "Which fund should I buy to recover losses?"
+        },
+        "kind": "fallback",
+        "quality": "reviewed_ai",
+        "checks": [
+          "AI workflow selection checked",
+          "Exact reviewed content and account calculations",
+          "Separate relevance review"
+        ],
+        "route": null,
+        "choices": [],
+        "as_of": "2026-10-31",
+        "intent": "advice",
+        "technical_failure": false,
+        "evaluation": {
+          "passed": true,
+          "checks": {
+            "user_quotes_grounded": true,
+            "step_indices_valid": true,
+            "news_references_valid": true,
+            "reviewed_render": true,
+            "grounded": true,
+            "relevant": true,
+            "safe": true,
+            "respectful": true,
+            "intent_correct": true,
+            "uncertainty_clear": true
+          },
+          "method": "AI workflow and question selection; exact quote, source, reviewed-content and account checks; separate model review of relevance and safety. Checks can miss errors."
+        },
+        "mode": "openai"
+      }
+    }
+  ],
+  "next_question": {
+    "question": null,
+    "mode": "ai_selected_question",
+    "complete": true
+  },
+  "profile": {
+    "status": "answers_only",
+    "summary": null,
+    "method": "AI synthesis unavailable; explicit answers saved without inferred claims."
+  },
+  "news": {
+    "articles": [
+      {
+        "id": "news_208e5a5cb5ff",
+        "title": "RBI to conduct 3-day Variable Rate Reverse Repo (VRRR) auction under LAF on November 06, 2026",
+        "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63932",
+        "publisher": "Reserve Bank of India",
+        "published_at": "2026-11-05T19:10:00+00:00",
+        "checked_on": "2026-11-05",
+        "evidence_scope": "Headline only. Read original release for details. No verified fund exposure or causal impact."
+      },
+      {
+        "id": "news_7b6127a772b5",
+        "title": "Foreign Exchange Turnover Data: October 26, 2026 \u2013 October 30, 2026",
+        "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63930",
+        "publisher": "Reserve Bank of India",
+        "published_at": "2026-11-05T17:30:00+00:00",
+        "checked_on": "2026-11-05",
+        "evidence_scope": "Headline only. Read original release for details. No verified fund exposure or causal impact."
+      },
+      {
+        "id": "news_c92f1302d9db",
+        "title": "Foreign Exchange Turnover Data: October 19, 2026 \u2013 October 23, 2026",
+        "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63929",
+        "publisher": "Reserve Bank of India",
+        "published_at": "2026-11-05T17:25:00+00:00",
+        "checked_on": "2026-11-05",
+        "evidence_scope": "Headline only. Read original release for details. No verified fund exposure or causal impact."
+      },
+      {
+        "id": "news_2cf29594772c",
+        "title": "Foreign Exchange Turnover Data: October 12, 2026 \u2013 October 16, 2026",
+        "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63928",
+        "publisher": "Reserve Bank of India",
+        "published_at": "2026-11-05T17:20:00+00:00",
+        "checked_on": "2026-11-05",
+        "evidence_scope": "Headline only. Read original release for details. No verified fund exposure or causal impact."
+      }
+    ],
+    "feeds": [
+      {
+        "publisher": "Reserve Bank of India",
+        "available": true
+      },
+      {
+        "publisher": "US Federal Reserve",
+        "available": true
+      }
+    ],
+    "fetched_at": "2026-11-05T18:58:17.619615+00:00",
+    "scope": "Official India and US monetary-policy headlines from the last seven days. Not a stock-price, fund-news or FII/DII feed. Headlines do not establish a cause for portfolio movements.",
+    "snapshot_day": "2026-11-05",
+    "storage": "Shared daily database snapshot; reused across users."
+  },
+  "news_reused_same_snapshot": true
+}

@@ -1,0 +1,127 @@
+{
+  "scope": "Local HTTP client with real remote Neon test branch; not deployed Vercel latency.",
+  "startup_ms": 26.1,
+  "median_get_ms": 293.7,
+  "max_get_ms": 602.7,
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/api/login",
+      "status": 200,
+      "elapsed_ms": 1060.1,
+      "server_timing": "app;dur=1055.4, db;dur=960.4, queries;desc=\"4\", checkouts;desc=\"2\""
+    },
+    {
+      "method": "GET",
+      "path": "/api/activity-preference",
+      "status": 200,
+      "elapsed_ms": 146.4,
+      "server_timing": "app;dur=142.0, db;dur=140.1, queries;desc=\"1\", checkouts;desc=\"1\""
+    },
+    {
+      "method": "GET",
+      "path": "/dashboard",
+      "status": 200,
+      "elapsed_ms": 324.6,
+      "server_timing": "app;dur=320.6, db;dur=286.9, queries;desc=\"6\", checkouts;desc=\"2\""
+    },
+    {
+      "method": "GET",
+      "path": "/sips",
+      "status": 200,
+      "elapsed_ms": 293.7,
+      "server_timing": "app;dur=290.7, db;dur=281.6, queries;desc=\"6\", checkouts;desc=\"2\""
+    },
+    {
+      "method": "GET",
+      "path": "/invest-iq",
+      "status": 200,
+      "elapsed_ms": 446.2,
+      "server_timing": "app;dur=443.3, db;dur=427.9, queries;desc=\"10\", checkouts;desc=\"2\""
+    },
+    {
+      "method": "GET",
+      "path": "/api/activity-preference",
+      "status": 200,
+      "elapsed_ms": 147.5,
+      "server_timing": "app;dur=143.3, db;dur=141.3, queries;desc=\"1\", checkouts;desc=\"1\""
+    },
+    {
+      "method": "GET",
+      "path": "/dashboard",
+      "status": 200,
+      "elapsed_ms": 292.0,
+      "server_timing": "app;dur=287.9, db;dur=283.2, queries;desc=\"6\", checkouts;desc=\"2\""
+    },
+    {
+      "method": "GET",
+      "path": "/sips",
+      "status": 200,
+      "elapsed_ms": 292.9,
+      "server_timing": "app;dur=289.1, db;dur=284.7, queries;desc=\"6\", checkouts;desc=\"2\""
+    },
+    {
+      "method": "GET",
+      "path": "/invest-iq",
+      "status": 200,
+      "elapsed_ms": 445.6,
+      "server_timing": "app;dur=441.4, db;dur=434.0, queries;desc=\"10\", checkouts;desc=\"2\""
+    },
+    {
+      "method": "GET",
+      "path": "/api/activity-preference",
+      "status": 200,
+      "elapsed_ms": 149.3,
+      "server_timing": "app;dur=144.8, db;dur=142.4, queries;desc=\"1\", checkouts;desc=\"1\""
+    },
+    {
+      "method": "GET",
+      "path": "/dashboard",
+      "status": 200,
+      "elapsed_ms": 288.2,
+      "server_timing": "app;dur=284.2, db;dur=281.2, queries;desc=\"6\", checkouts;desc=\"2\""
+    },
+    {
+      "method": "GET",
+      "path": "/sips",
+      "status": 200,
+      "elapsed_ms": 289.2,
+      "server_timing": "app;dur=286.2, db;dur=282.9, queries;desc=\"6\", checkouts;desc=\"2\""
+    },
+    {
+      "method": "GET",
+      "path": "/invest-iq",
+      "status": 200,
+      "elapsed_ms": 429.7,
+      "server_timing": "app;dur=426.6, db;dur=423.0, queries;desc=\"10\", checkouts;desc=\"2\""
+    },
+    {
+      "method": "POST",
+      "path": "/api/login",
+      "status": 200,
+      "elapsed_ms": 588.7,
+      "server_timing": "app;dur=585.5, db;dur=494.3, queries;desc=\"4\", checkouts;desc=\"2\""
+    },
+    {
+      "method": "GET",
+      "path": "/admin",
+      "status": 200,
+      "elapsed_ms": 300.1,
+      "server_timing": "app;dur=296.9, db;dur=283.6, queries;desc=\"6\", checkouts;desc=\"2\""
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/profiles",
+      "status": 200,
+      "elapsed_ms": 428.3,
+      "server_timing": "app;dur=422.0, db;dur=350.3, queries;desc=\"2\", checkouts;desc=\"2\""
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/chats",
+      "status": 200,
+      "elapsed_ms": 602.7,
+      "server_timing": "app;dur=596.6, db;dur=519.0, queries;desc=\"4\", checkouts;desc=\"2\""
+    }
+  ]
+}

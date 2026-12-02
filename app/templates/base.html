@@ -1,0 +1,76 @@
+{% from 'icons.html' import icon, orb %}
+{% from 'account_components.html' import account_dialog, dialog_actions %}
+<!doctype html>
+<html lang="{{request.state.preferences.language}}" data-theme="{{request.state.preferences.theme}}" data-text-size="{{request.state.preferences.text_size}}"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore a student Invest IQ prototype. Understand mutual fund SIP options, find controls and review portfolio data with clearly labelled sources.">
+<meta name="csp-nonce" content="{{request.state.csp_nonce}}">
+<meta name="turbo-cache-control" content="no-cache"><meta name="turbo-prefetch" content="false">
+
+<title>Invest IQ</title>
+<link rel="icon" type="image/svg+xml" href="{{asset_url('favicon.svg')}}">
+<link rel="stylesheet" href="{{asset_url('fonts/fonts.css')}}"><link rel="stylesheet" href="{{asset_url('fonts/hindi.css')}}">
+<link rel="stylesheet" href="{{asset_url('app.css')}}">
+{% for script in ['lifecycle.js','translations.js','preferences.js','i18n.js','chat-view.js','conversation-picker.js','navigation-actions.js','app.js','tooltips.js','fund-charts.js','invest-iq.js','invest-iq-workspace.js','admin-news.js','admin-profiles.js','admin-chats.js','demo-entry.js','product-tour.js'] %}<script src="{{asset_url(script)}}" defer></script>{% endfor %}
+<script type="module" src="{{asset_url('navigation.js')}}"></script>
+<link rel="stylesheet" href="{{asset_url('preferences.css')}}"><link rel="stylesheet" href="{{asset_url('admin.css')}}"><link rel="stylesheet" href="{{asset_url('invest-iq.css')}}">
+<link rel="stylesheet" href="{{asset_url('mentor-demo.css')}}">
+{% block head %}{% endblock %}</head>
+<body data-language="{{request.state.preferences.language}}" data-theme="{{request.state.preferences.theme}}" data-text-size="{{request.state.preferences.text_size}}" data-viewer-id="{{request.state.viewer.user_id if request.state.viewer else ''}}"><div class="notice"><span>Student prototype · Fictional ownership and SIPs · Not affiliated with Groww · Not investment advice</span><span class="notice-about-divider" aria-hidden="true"> · </span><button type="button" class="notice-about" data-account-dialog="creator-dialog" aria-haspopup="dialog" aria-controls="creator-dialog"><span>Created by Rashmeet Kaur</span></button></div>
+<div class="header-wrap" id="app-header-{{request.state.viewer.user_id if request.state.viewer else 'guest'}}" data-turbo-permanent>
+<header><a class="brand" href="{% if admin_view %}/admin{% else %}/dashboard{% endif %}"><img src="{{asset_url('logo.svg')}}" alt="Invest IQ logo" width="30" height="30">Invest IQ</a>
+<div class="header-preferences" aria-label="Display preferences">
+  <div class="header-pref-group" role="group" aria-label="Language"><button type="button" data-pref="language" data-value="en" aria-pressed="{{'true' if request.state.preferences.language=='en' else 'false'}}" lang="en" aria-label="English">EN</button><button type="button" data-pref="language" data-value="hi" aria-pressed="{{'true' if request.state.preferences.language=='hi' else 'false'}}" lang="hi">हिन्दी</button></div>
+  <div class="header-pref-group" role="group" aria-label="Theme"><button id="header-theme-toggle" type="button" role="switch" aria-checked="{{'true' if request.state.preferences.theme=='dark' else 'false'}}" data-pref="theme" data-value="{{'light' if request.state.preferences.theme=='dark' else 'dark'}}" aria-label="{{'Switch to light theme' if request.state.preferences.theme=='dark' else 'Switch to dark theme'}}"><span class="theme-icon-light">{{icon('light')}}</span><span class="theme-icon-dark">{{icon('dark')}}</span><span>{{'Dark' if request.state.preferences.theme=='dark' else 'Light'}}</span></button></div>
+  <div class="header-pref-group" role="group" aria-label="Text size"><button type="button" data-pref="text_size" data-value="standard" aria-label="Standard text" title="Standard text" aria-pressed="{{'true' if request.state.preferences.text_size=='standard' else 'false'}}">A</button><button type="button" data-pref="text_size" data-value="large" aria-label="Large text" title="Large text" aria-pressed="{{'true' if request.state.preferences.text_size=='large' else 'false'}}">A+</button><button type="button" data-pref="text_size" data-value="larger" aria-label="Extra large text" title="Extra large text" aria-pressed="{{'true' if request.state.preferences.text_size=='larger' else 'false'}}">A++</button></div>
+</div>
+{% if request.state.viewer %}<details class="account-menu"><summary aria-label="My account"><span class="avatar" aria-hidden="true">{{request.state.viewer.name[0]}}</span><span>My account</span></summary><div class="menu-panel"><strong data-no-translate>{{request.state.viewer.name}}</strong><p>{{'Guest access' if request.state.viewer.is_public_demo else request.state.viewer.email}}</p><button type="button" data-account-dialog="profile-dialog">{{icon('edit')}}Edit profile <span>›</span></button>{% if not request.state.viewer.is_public_demo %}<button type="button" data-account-dialog="password-dialog">{{icon('key')}}Change password <span>›</span></button>{% endif %}{% if request.state.viewer.role=='investor' %}<button type="button" data-start-product-tour>{{icon('navigate')}}Product tour <span>›</span></button>{% endif %}<button id="logout" type="button">{{icon('login')}}Log out <span>↗</span></button></div></details>{% else %}<a class="header-login" href="/login">{{icon('login')}}Log in</a>{% endif %}</header>
+{% if admin_view %}<nav class="admin-nav" aria-label="Admin navigation"><a href="/admin" {% if request.url.path=='/admin' %}aria-current="page"{% endif %}>{{icon('dashboard')}}Overview</a><a href="/admin/profiles" {% if request.url.path=='/admin/profiles' %}aria-current="page"{% endif %}>{{icon('explain')}}Profiles & context</a><a href="/admin/news" {% if request.url.path=='/admin/news' %}aria-current="page"{% endif %}>{{icon('brief')}}News & stored feeds</a><a href="/admin/chats" {% if request.url.path=='/admin/chats' %}aria-current="page"{% endif %}>{{icon('shield')}}Chat safety & usage</a><a href="/admin/continuity-evaluation" {% if request.url.path=='/admin/continuity-evaluation' %}aria-current="page"{% endif %}>{{icon('brief')}}AI evaluation</a></nav>{% elif tab is defined %}<nav class="primary-nav" aria-label="Portfolio navigation"><a href="/dashboard" {% if tab=='dashboard' %}aria-current="page"{% endif %}>{{icon('dashboard')}}Dashboard</a><a href="/sips" {% if tab=='sips' %}aria-current="page"{% endif %}>{{icon('calendar')}}SIPs</a><a href="/invest-iq" {% if tab=='invest-iq' %}aria-current="page"{% endif %}>{{icon('sparkles')}}Invest IQ</a></nav>{% endif %}</div>
+{% call account_dialog('creator-dialog', 'About the creator', 'Close about the creator') %}
+<p class="creator-credit" data-no-translate><span>Made with</span> <span class="creator-heart" role="img" aria-label="love">❤️</span> <span>by</span> <strong data-no-translate>{{creator_profile.name}}</strong></p>
+<p class="creator-career">{{creator_profile.career}}</p>
+<div class="creator-links"><a href="{{creator_profile.linkedin}}" target="_blank" rel="noopener noreferrer">{{icon('linkedin')}}LinkedIn</a><a href="{{creator_profile.instagram}}" target="_blank" rel="noopener noreferrer">{{icon('instagram')}}Instagram</a></div>
+{% call dialog_actions('Close') %}{% endcall %}
+{% endcall %}
+{% if request.state.viewer %}
+{% call account_dialog('profile-dialog', 'Edit profile', 'Close profile') %}
+<form id="account-profile-form" class="account-form">
+  <label>Display name<input name="display_name" value="{{request.state.viewer.name}}" required maxlength="60" autocomplete="nickname"></label>
+  {% if request.state.viewer.is_public_demo %}<p class="data-note">Your account background and investments are available in Invest IQ.</p>{% else %}<label>Email<input value="{{request.state.viewer.email}}" readonly aria-readonly="true"></label>{% endif %}
+  <p class="data-note">Your display name is saved for this browser workspace.</p>
+  {% if not admin_view %}<section class="account-context-actions"><a class="account-context-link" href="/invest-iq">{{icon('explain')}}Review investor background, goals & saved context</a><button id="account-context-reset" type="button">{{icon('close')}}Clear saved context</button></section>{% endif %}
+  {% call dialog_actions() %}<button type="submit">{{icon('shield')}}Save profile</button>{% endcall %}
+  <p role="status" id="account-profile-status"></p>
+</form>
+{% endcall %}
+{% call account_dialog('password-dialog', 'Change password', 'Close password settings') %}
+{% if request.state.viewer.is_public_demo %}<p>Guest access does not use a password.</p>{% call dialog_actions('Close') %}{% endcall %}
+{% elif admin_view %}<p>The administrator password is managed through the server environment.</p>{% call dialog_actions('Close') %}{% endcall %}
+{% else %}
+<p class="data-note">This is a shared account. Changing the password signs out other sessions. Do not reuse a password from another service.</p>
+<form id="account-password-form" class="account-form">
+  <label>Current password<input name="current_password" type="password" required maxlength="100" autocomplete="current-password"></label>
+  <label>New password<input name="new_password" type="password" required minlength="10" maxlength="100" autocomplete="new-password"></label>
+  <label>Confirm new password<input name="confirm_password" type="password" required minlength="10" maxlength="100" autocomplete="new-password"></label>
+  {% call dialog_actions() %}<button type="submit">{{icon('key')}}Change password</button>{% endcall %}
+  <p id="account-password-status" role="status"></p>
+</form>
+{% endif %}
+{% endcall %}
+{% endif %}
+<p id="preference-status" class="sr-only" role="status"></p>
+<main id="page-content" tabindex="-1" data-tab="{{tab|default('')}}" data-sip-id="{{chat_sip_id|default('')}}" data-fund-code="{{chat_fund_code|default('')}}" data-context-label="{{chat_context_label|default('')}}">{% block content %}{% endblock %}</main>{% if chat_user_id is defined %}<div id="companion-{{chat_user_id}}" data-turbo-permanent>{% include 'assistant.html' %}<details class="privacy-note"><summary>{{icon('shield')}}Data & privacy</summary><p>Chats are stored for your history. Admin can review redacted chats and safety flags, manage saved context, and control AI access. Redaction can miss sensitive details. When live AI is enabled, your submitted request and relevant account context are sent to OpenAI. Do not enter personal or sensitive information.</p><label><input id="usage-sharing" type="checkbox"> Share optional page visits, key clicks, approximate active time and basic browser/viewport, timezone and language details.</label><p>Optional activity sharing is off until you enable it for this login. Chat history and operational response counts are still recorded. </p></details></div>{% endif %}{% if request.state.viewer and request.state.viewer.role=='investor' %}
+<div id="agent-navigation-{{request.state.viewer.user_id}}" data-turbo-permanent><button id="agent-back-to-chat" class="agent-back-to-chat" type="button" hidden>{{icon('explain')}}Back to chat</button><p id="agent-location-status" class="sr-only" role="status"></p></div>
+<div id="tour-workspace-{{request.state.viewer.user_id}}" data-turbo-permanent><div id="product-tour" hidden>
+  <div class="product-tour-highlight" aria-hidden="true" hidden></div>
+  <section class="product-tour-card" role="region" aria-labelledby="product-tour-title" aria-describedby="product-tour-copy">
+    <div class="product-tour-top"><span id="product-tour-progress" class="eyebrow" aria-live="polite"></span><button id="product-tour-skip" type="button">Skip tour</button></div>
+    <p id="product-tour-disclosure" class="product-tour-disclosure" role="note" hidden></p>
+    <h2 id="product-tour-title" tabindex="-1"></h2><p id="product-tour-copy"></p>
+    <button id="product-tour-example" type="button" hidden></button>
+    <p id="product-tour-hint" class="data-note"></p>
+    <div class="product-tour-actions"><button id="product-tour-back" type="button">Back</button><button id="product-tour-next" type="button" class="iq-button iq-primary">Next</button></div>
+  </section>
+</div></div>
+{% endif %}
+<div id="context-tooltip" class="context-tooltip" role="tooltip" popover="manual" hidden data-turbo-permanent></div><p id="navigation-status" class="sr-only" role="status" aria-atomic="true"></p></body></html>

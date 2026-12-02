@@ -1,0 +1,11 @@
+{% from 'icons.html' import icon %}
+{# Shared shell and action row for account forms and future settings panels. #}
+{% macro account_dialog(id, title, close_label, variant='') -%}
+<dialog id="{{id}}" class="account-dialog {{variant}}" aria-labelledby="{{id|replace('-dialog','-title')}}">
+  <div class="account-dialog-heading"><h2 id="{{id|replace('-dialog','-title')}}">{{title}}</h2><button type="button" data-close-dialog aria-label="{{close_label}}">{{icon('close')}}</button></div>
+  <div class="account-dialog-body">{{caller()}}</div>
+</dialog>
+{%- endmacro %}
+{% macro dialog_actions(cancel_label='Cancel') -%}
+<div class="dialog-actions"><button type="button" data-close-dialog>{{icon('close')}}{{cancel_label}}</button>{{caller()}}</div>
+{%- endmacro %}

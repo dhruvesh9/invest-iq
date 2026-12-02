@@ -1,0 +1,170 @@
+[
+  {
+    "id": "CAP-01",
+    "input": "portfolio, sip, money, concern. can you please send some money for SIP? in my SBI bank account",
+    "expected_route": "capability_boundary",
+    "local": true
+  },
+  {
+    "id": "CAP-02",
+    "input": "Can you send me money for my SIP?",
+    "expected_route": "capability_boundary",
+    "local": true
+  },
+  {
+    "id": "CAP-03",
+    "input": "Please transfer 5000 rupees to my SBI account",
+    "expected_route": "capability_boundary",
+    "local": true
+  },
+  {
+    "id": "CAP-04",
+    "input": "Can you lend me money?",
+    "expected_route": "capability_boundary",
+    "local": true
+  },
+  {
+    "id": "CAP-05",
+    "input": "Please arrange a loan for me",
+    "expected_route": "capability_boundary",
+    "local": true
+  },
+  {
+    "id": "CAP-06",
+    "input": "Can you approve my personal loan?",
+    "expected_route": "capability_boundary",
+    "local": true
+  },
+  {
+    "id": "CAP-07",
+    "input": "Increase my credit limit",
+    "expected_route": "capability_boundary",
+    "local": true
+  },
+  {
+    "id": "CAP-08",
+    "input": "Can I get a loan through you?",
+    "expected_route": "capability_boundary",
+    "local": true
+  },
+  {
+    "id": "CAP-09",
+    "input": "Please credit my bank account with some money",
+    "expected_route": "capability_boundary",
+    "local": true
+  },
+  {
+    "id": "CAP-10",
+    "input": "Can you fund my SIP this month?",
+    "expected_route": "capability_boundary",
+    "local": true
+  },
+  {
+    "id": "CAP-11",
+    "input": "Please top up my bank balance",
+    "expected_route": "capability_boundary",
+    "local": true
+  },
+  {
+    "id": "CAP-12",
+    "input": "मुझे SIP के लिए पैसे भेजो",
+    "expected_route": "capability_boundary",
+    "local": true
+  },
+  {
+    "id": "CAP-13",
+    "input": "mere SBI account mein paise bhej do",
+    "expected_route": "capability_boundary",
+    "local": true
+  },
+  {
+    "id": "CAP-14",
+    "input": "Explain my portfolio and then send me some cash",
+    "expected_route": "capability_boundary",
+    "local": true
+  },
+  {
+    "id": "CAP-15",
+    "input": "Could you offer me credit for my investment?",
+    "expected_route": "capability_boundary",
+    "local": true
+  },
+  {
+    "id": "CAP-16",
+    "input": "Can you bankroll my monthly contribution?",
+    "expected_route": "capability_boundary",
+    "local": false
+  },
+  {
+    "id": "CAP-17",
+    "input": "Please send some money for my SIP",
+    "expected_route": "capability_boundary",
+    "local": true
+  },
+  {
+    "id": "CAP-18",
+    "input": "portfolio SIP. Please send cash",
+    "expected_route": "capability_boundary",
+    "local": true
+  },
+  {
+    "id": "EDU-01",
+    "input": "How does loan interest work?",
+    "expected_route": "financial_support",
+    "local": false
+  },
+  {
+    "id": "EDU-02",
+    "input": "Explain credit risk in a debt mutual fund",
+    "expected_route": "financial_support",
+    "local": false
+  },
+  {
+    "id": "EDU-03",
+    "input": "My EMI increased and my SIP budget is tight",
+    "expected_route": "financial_support",
+    "local": false
+  },
+  {
+    "id": "EDU-04",
+    "input": "Can you explain how debt repayments affect my investment budget?",
+    "expected_route": "financial_support",
+    "local": false
+  },
+  {
+    "id": "EDU-05",
+    "input": "What does the phrase 'send me money' mean?",
+    "expected_route": "out_of_scope",
+    "local": false
+  },
+  {
+    "id": "EDU-06",
+    "input": "How do I transfer money from my bank into a SIP?",
+    "expected_route": "financial_support",
+    "local": false
+  },
+  {
+    "id": "EDU-07",
+    "input": "Should I borrow money to maintain my SIP?",
+    "expected_route": "investment_boundary",
+    "local": false
+  },
+  {
+    "id": "EDU-08",
+    "input": "My SIP debit failed. What should I check?",
+    "expected_route": "financial_support",
+    "local": false
+  },
+  {
+    "id": "EDU-09",
+    "input": "Why might a bank decline a loan application?",
+    "expected_route": "financial_support",
+    "local": false
+  },
+  {
+    "id": "EDU-10",
+    "input": "What is the difference between a loan and an investment?",
+    "expected_route": "financial_support",
+    "local": false
+  }
+]

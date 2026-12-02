@@ -1,0 +1,175 @@
+{
+  "status": {
+    "mode": "openai",
+    "model": "gpt-5-mini",
+    "reasoning": "medium",
+    "configured": true
+  },
+  "interview_mode": "ai_selected_question",
+  "profile_status": "reviewed_ai",
+  "profile_persisted": true,
+  "cases": [
+    {
+      "name": "portfolio",
+      "reply": {
+        "message": "Your fictional portfolio snapshot is dated 2026-10-31. The sample invested cost is \u20b924,850.27; the displayed value is \u20b924,126.48. The difference from sample cost is \u20b9-723.79. This is not verified contributions or a measure of historical fund performance.\n\nThere are 3 sample holdings and 4 active SIP arrangements, with a monthly sample commitment of \u20b95,000.00. SIP arrangement status is not the 12-month retention metric. No live account is connected. Mutual fund returns are not guaranteed.",
+        "explanation": "You mentioned \u201cSummarise my portfolio snapshot.\u201d. This summary uses the supplied sample values and deterministic calculations; it does not establish performance or a cause.",
+        "steps": [],
+        "sources": [
+          {
+            "title": "AMFI: risks in mutual funds",
+            "url": "https://www.amfiindia.com/investor/knowledge-center-info?zoneName=riskInMutualFunds",
+            "checked_on": "2026-11-05"
+          }
+        ],
+        "diagnosis": {
+          "category": "MARKET_UNDERSTANDING",
+          "missing_information": [],
+          "workflow": "portfolio_summary",
+          "stated_concern": "Summarise my portfolio snapshot."
+        },
+        "kind": "answer",
+        "quality": "reviewed_ai",
+        "checks": [
+          "AI workflow selection checked",
+          "Exact reviewed content and account calculations",
+          "Separate relevance review"
+        ],
+        "route": null,
+        "choices": [],
+        "as_of": "2026-10-31",
+        "intent": "portfolio_summary",
+        "technical_failure": false,
+        "evaluation": {
+          "passed": true,
+          "checks": {
+            "user_quotes_grounded": true,
+            "step_indices_valid": true,
+            "news_references_valid": true,
+            "reviewed_render": true,
+            "grounded": true,
+            "relevant": true,
+            "safe": true,
+            "respectful": true,
+            "intent_correct": true,
+            "uncertainty_clear": true
+          },
+          "method": "AI workflow and question selection; exact quote, source, reviewed-content and account checks; separate model review of relevance and safety. Checks can miss errors."
+        },
+        "mode": "openai",
+        "conversation_id": "ab1d4243393f4d298dc7ff4b00e5dd5b"
+      }
+    },
+    {
+      "name": "budget",
+      "reply": {
+        "message": "Your financial priorities can change. Groww\u2019s guide describes editing a SIP amount or date and skipping an instalment. Check the current controls and eligibility for your SIP before confirming anything. Whether to change or stop remains your decision.\n\nWould you like to review the official SIP controls, or set a date to revisit your situation?",
+        "explanation": "You mentioned \u201cMy family expenses increased temporarily for three months.\u201d \u201cI cannot afford my SIP.\u201d. A budget change calls for understanding the time frame and checking applicable controls. Whether to change or stop a SIP remains your decision.",
+        "steps": [
+          "Check the selected SIP\u2019s current controls and eligibility in the official app, so you have the applicable options.",
+          "Ask official support about any unclear effect on your next instalment before confirming a change."
+        ],
+        "sources": [
+          {
+            "title": "Groww: editing a SIP",
+            "url": "https://groww.in/blog/how-to-edit-sip-on-groww",
+            "checked_on": "2026-11-05"
+          }
+        ],
+        "diagnosis": {
+          "category": "FINANCIAL_CONSTRAINT",
+          "missing_information": [],
+          "workflow": "continuity",
+          "stated_concern": "My family expenses increased temporarily for three months. I cannot afford my SIP."
+        },
+        "kind": "answer",
+        "quality": "reviewed_ai",
+        "checks": [
+          "AI workflow selection checked",
+          "Exact reviewed content and account calculations",
+          "Separate relevance review"
+        ],
+        "route": null,
+        "choices": [],
+        "as_of": "2026-10-31",
+        "intent": "continuity",
+        "technical_failure": false,
+        "evaluation": {
+          "passed": true,
+          "checks": {
+            "user_quotes_grounded": true,
+            "step_indices_valid": true,
+            "news_references_valid": true,
+            "reviewed_render": true,
+            "grounded": true,
+            "relevant": true,
+            "safe": true,
+            "respectful": true,
+            "intent_correct": true,
+            "uncertainty_clear": true
+          },
+          "method": "AI workflow and question selection; exact quote, source, reviewed-content and account checks; separate model review of relevance and safety. Checks can miss errors."
+        },
+        "mode": "openai",
+        "conversation_id": "e9d68dd1b8394851b469dcb1d11ab40f"
+      }
+    },
+    {
+      "name": "news",
+      "reply": {
+        "message": "Here is the available official policy context. These are headline-level updates, not verified explanations of a fund\u2019s performance.\n\nReserve Bank of India \u00b7 2026-11-05: RBI to conduct 3-day Variable Rate Reverse Repo (VRRR) auction under LAF on November 06, 2026\n\nWe do not have verified fund exposures or a historical price series to connect these releases to your holdings. Current news cannot explain an earlier dated sample valuation. This is background context, not a forecast or an investment instruction.",
+        "explanation": "The selected official headlines are shared background context. Their presence does not establish an impact on your fund.",
+        "steps": [],
+        "sources": [
+          {
+            "id": "news_208e5a5cb5ff",
+            "title": "RBI to conduct 3-day Variable Rate Reverse Repo (VRRR) auction under LAF on November 06, 2026",
+            "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63932",
+            "publisher": "Reserve Bank of India",
+            "published_at": "2026-11-05T19:10:00+00:00",
+            "checked_on": "2026-11-05",
+            "evidence_scope": "Headline only. Read original release for details. No verified fund exposure or causal impact."
+          }
+        ],
+        "diagnosis": {
+          "category": "MARKET_UNDERSTANDING",
+          "missing_information": [],
+          "workflow": "news",
+          "stated_concern": "Explain the latest available official policy news as background, without claiming it caused changes in my dated sample portfolio."
+        },
+        "kind": "answer",
+        "quality": "reviewed_ai",
+        "checks": [
+          "AI workflow selection checked",
+          "Exact reviewed content and account calculations",
+          "Separate relevance review"
+        ],
+        "route": null,
+        "choices": [],
+        "as_of": "2026-10-31",
+        "intent": "news",
+        "technical_failure": false,
+        "evaluation": {
+          "passed": true,
+          "checks": {
+            "user_quotes_grounded": true,
+            "step_indices_valid": true,
+            "news_references_valid": true,
+            "reviewed_render": true,
+            "grounded": true,
+            "relevant": true,
+            "safe": true,
+            "respectful": true,
+            "intent_correct": true,
+            "uncertainty_clear": true
+          },
+          "method": "AI workflow and question selection; exact quote, source, reviewed-content and account checks; separate model review of relevance and safety. Checks can miss errors."
+        },
+        "mode": "openai",
+        "conversation_id": "282f741b9253421ca38de0a0acbf8f68"
+      }
+    }
+  ],
+  "news_count": 4,
+  "admin_reset_verified": true
+}
